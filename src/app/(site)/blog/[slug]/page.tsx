@@ -55,6 +55,9 @@ export async function generateMetadata({
     },
     description,
     alternates: { canonical: url },
+    // A draft opens by its address (the admin's "View" link uses it) but must
+    // not be indexed: the article autopilot can keep AI drafts for review.
+    ...(post.published ? {} : { robots: { index: false, follow: false } }),
     openGraph: {
       type: "article",
       title: post.title,

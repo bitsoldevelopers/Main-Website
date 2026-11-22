@@ -38,6 +38,8 @@ export interface TickReport {
   drip?: string;
   /** Set when this pass made a social autopilot post (or tried to). */
   social?: string;
+  /** Set when this pass started writing a blog article. */
+  articles?: string;
 }
 
 const state = globalThis as unknown as {
@@ -126,6 +128,16 @@ async function tick(options: { source: string; budgetMs: number; limit: number }
       if (social) report.social = social;
     } catch (err) {
       report.social = `Social autopilot failed: ${err instanceof Error ? err.message.split("\n")[0] : err}`;
+    }
+
+    // The next blog article, when one is due. It takes a few minutes, so it
+    // runs in the background and this pass does not wait for it.
+    try {
+      const { startArticleAutopilotIfDue } = await import("@/lib/admin/articles/autopilot");
+      const articles = await startArticleAutopilotIfDue();
+      if (articles) report.articles = articles;
+    } catch (err) {
+      report.articles = `Article autopilot failed: ${err instanceof Error ? err.message.split("\n")[0] : err}`;
     }
 
     const dayAgo = Date.now() - 86_400_000;

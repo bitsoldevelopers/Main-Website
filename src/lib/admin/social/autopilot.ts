@@ -56,6 +56,8 @@ const LOCK_STALE_MS = 10 * 60_000;
 export const AUTOPILOT_ACTOR = "Autopilot";
 /** Per model. GPT-OSS usually answers in 9-12 s, but has taken a minute. */
 const WRITER_TIMEOUT = 75_000;
+/** An article shared this recently is not the autopilot's pick while others are not. */
+const RECENTLY_SHARED_MS = 30 * 86_400_000;
 
 const PLATFORM_LABEL: Record<SocialPlatform, string> = { LINKEDIN: "LinkedIn", FACEBOOK: "Facebook" };
 
@@ -145,7 +147,17 @@ async function planFor(source: AutopilotSource, format: PostFormat, state: Autop
       take: 300,
       select: { slug: true, title: true, excerpt: true, image: true },
     });
-    const article = pickArticle(articles, state.history);
+    // The article autopilot shares every article it publishes, and people
+    // share some by hand: those wait their turn, so the feed does not post
+    // the same article twice within hours.
+    const shared = await prisma.socialPost.findMany({
+      where: { status: "PUBLISHED", link: { startsWith: `${SITE_URL}/blog/` }, createdAt: { gte: new Date(Date.now() - RECENTLY_SHARED_MS) } },
+      select: { link: true },
+      take: 1000,
+    });
+    const recentlyShared = new Set(shared.map((post) => post.link));
+    const notShared = articles.filter((a) => !recentlyShared.has(`${SITE_URL}/blog/${a.slug}`));
+    const article = pickArticle(notShared.length > 0 ? notShared : articles, state.history);
     if (!article) return null;
     return {
       brief: {

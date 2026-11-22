@@ -44,7 +44,33 @@ export const CLOUDFLARE_WRITER_MODELS: TextModel[] = [
   { id: "@cf/openai/gpt-oss-120b", maxTokens: 4096, extra: { reasoning_effort: "low" } },
   ...CLOUDFLARE_TEXT_MODELS,
 ];
+/**
+ * For the daily blog articles (lib/admin/articles): GPT-OSS 120B only, up to
+ * three tries, with room for a 1,900-word article plus its reasoning. In the
+ * 22 Nov 2026 trial Llama 3.3 wrote the article GPT-OSS's answers had failed
+ * the checks on: generic and repetitive, at two and a half times the neurons.
+ */
+const ARTICLE_WRITER: TextModel = { id: "@cf/openai/gpt-oss-120b", maxTokens: 8192, extra: { reasoning_effort: "low" } };
+export const CLOUDFLARE_ARTICLE_MODELS: TextModel[] = [ARTICLE_WRITER, ARTICLE_WRITER, ARTICLE_WRITER];
 export const CLOUDFLARE_IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell";
+
+/**
+ * Neurons per million tokens, [input, output], from Cloudflare's pricing page
+ * (GPT-OSS checked 22 Nov 2026). Used only to show what the articles cost.
+ */
+const NEURONS_PER_MILLION: Record<string, [number, number]> = {
+  "@cf/openai/gpt-oss-120b": [31_818, 68_182],
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast": [26_668, 204_805],
+  "@cf/meta/llama-4-scout-17b-16e-instruct": [24_545, 77_273],
+};
+/** One 1024×1024 FLUX.1 [schnell] image at 8 steps: 4 tiles × 4.8 + 8 steps × 9.6. */
+export const IMAGE_NEURONS = 96;
+
+/** Estimated neurons for one answer; 0 for models that are not on Workers AI. */
+export function estimateNeurons(model: string, input: number, output: number): number {
+  const rates = NEURONS_PER_MILLION[model];
+  return rates ? (input * rates[0] + output * rates[1]) / 1_000_000 : 0;
+}
 /** The most FLUX.1 [schnell] allows; better detail than the default 4 for about 40 more neurons. */
 const IMAGE_STEPS = 8;
 const MAX_IMAGE_PROMPT = 2048;

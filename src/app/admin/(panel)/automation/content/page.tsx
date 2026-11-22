@@ -53,10 +53,10 @@ export default async function ContentPipelinePage() {
           description="scripts/daily-content-automation.mjs"
           actions={<Pill tone="amber">Switched off</Pill>}
         >
-          <Callout tone="amber" className="mb-4" title="AI no longer writes articles">
-            Switched off on 29 Sep 2026. The script now exits without doing anything, and the AI key is used only to
-            draft short posts in Social. The steps below describe what it did, and would do again with
-            AI_ARTICLE_WRITING=on.
+          <Callout tone="amber" className="mb-4" title="Replaced by Daily articles in Social">
+            This script was switched off on 29 Sep 2026 and stays off. Since 22 Nov 2026 articles are written on the
+            server by Cloudflare Workers AI and shared on LinkedIn: settings under Social → Daily articles. The steps
+            below describe what the old script did, and would do again with AI_ARTICLE_WRITING=on.
           </Callout>
           <KeyValue
             className="mb-4"

@@ -2,8 +2,9 @@ import { CLOUDFLARE_TEXT_MODELS, chatCompletionsUrl, cloudflareCredentials, type
 
 /**
  * Writes the short paragraph for a social post, and the description of the
- * picture that goes with it. This is all the AI is used for: articles are not
- * written by AI (owner's decision, 29 Sep 2026).
+ * picture that goes with it. writeText also plans and writes the daily blog
+ * articles (lib/admin/articles), which the owner asked for on 22 Nov 2026
+ * after deciding on 29 Sep 2026 that AI would not write articles.
  *
  * Cloudflare Workers AI comes first: the owner asked for it (19 Nov 2026), and
  * the same token draws the image. Gemini, Groq and OpenRouter follow on their
@@ -118,6 +119,12 @@ export interface WriteOptions {
   cloudflareModels?: TextModel[];
   /** Per request. The autopilot runs in the background and can wait longer than a button. */
   timeoutMs?: number;
+  /** Told the tokens of every answer, the refused ones too: they cost the same. */
+  onUsage?: (usage: { provider: string; model: string; input: number; output: number }) => void;
+  /** Told why each model that did not deliver failed, also when a later one does. */
+  onFailure?: (failure: { provider: string; model: string; problem: string }) => void;
+  /** Use Cloudflare's models only, never the Gemini, Groq or OpenRouter fallbacks (the articles). */
+  cloudflareOnly?: boolean;
 }
 
 /**
@@ -133,6 +140,7 @@ export async function writeText(
   const failures: string[] = [];
 
   for (const provider of PROVIDERS) {
+    if (options.cloudflareOnly && provider.name !== "Cloudflare") continue;
     const endpoint = provider.endpoint(keys);
     if (!endpoint) continue;
 
@@ -152,13 +160,26 @@ export async function writeText(
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         // A reasoning model that spent its budget thinking answers with content null.
-        const data = (await res.json()) as { choices?: { message?: { content?: string | null } }[] };
+        const data = (await res.json()) as {
+          choices?: { message?: { content?: string | null } }[];
+          usage?: { prompt_tokens?: number; completion_tokens?: number };
+        };
+        if (data.usage) {
+          options.onUsage?.({
+            provider: provider.name,
+            model: model.id,
+            input: data.usage.prompt_tokens ?? 0,
+            output: data.usage.completion_tokens ?? 0,
+          });
+        }
         const text = cleanCopy(data.choices?.[0]?.message?.content ?? "");
         const problem = accept(text);
         if (problem) throw new Error(problem);
         return { text, source: `${provider.name} (${modelLabel(model.id)})` };
       } catch (err) {
-        failures.push(`${provider.name} ${modelLabel(model.id)}: ${err instanceof Error ? err.message : err}`);
+        const problem = err instanceof Error ? err.message : String(err);
+        failures.push(`${provider.name} ${modelLabel(model.id)}: ${problem}`);
+        options.onFailure?.({ provider: provider.name, model: modelLabel(model.id), problem });
       }
     }
   }

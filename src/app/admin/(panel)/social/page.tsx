@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Bot, CheckCircle2, ExternalLink, Link2, Send, Sparkles, XCircle } from "lucide-react";
+import { Bot, CheckCircle2, ExternalLink, Link2, Newspaper, Send, Sparkles, XCircle } from "lucide-react";
 import { requireAdminPage } from "@/lib/admin/auth";
 import { hasPermission } from "@/lib/admin/rbac";
 import { formatDate } from "@/lib/admin/format";
@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/seo";
 import { listArticleOptions, listSocialAccounts, listSocialPosts, type SocialAccountView } from "@/lib/admin/social/accounts";
 import { SETUP_FIELDS, getSocialConfig, missingSetup, type SetupGroup, type SocialConfig } from "@/lib/admin/social/config";
 import { getAutopilot } from "@/lib/admin/social/autopilot";
+import { getArticlePanel } from "@/lib/admin/articles/autopilot";
 import { cloudflareCredentials } from "@/lib/admin/social/cloudflare";
 import { isCopyWriterConfigured } from "@/lib/admin/social/copy";
 import { PLATFORM_INFO, SOCIAL_PLATFORMS, callbackUrl, type SocialPlatform } from "@/lib/admin/social/platforms";
@@ -16,6 +17,7 @@ import { disconnectSocialAccount } from "@/app/admin/actions-social";
 import { Callout, DbUnavailable, EmptyState, PageHeader, Panel, Pill, btn, tdClass, thClass, trClass } from "@/components/admin/ui";
 import { ConfirmButton } from "@/components/admin/SubmitButton";
 import { SocialAutopilot } from "@/components/admin/SocialAutopilot";
+import { ArticleAutopilot } from "@/components/admin/ArticleAutopilot";
 import { SocialComposer } from "@/components/admin/SocialComposer";
 import { SocialSetupForm, type SetupFieldView } from "@/components/admin/SocialSetupForm";
 
@@ -217,13 +219,14 @@ export default async function SocialPage({
   const connectedNote = paramFrom(params.connected);
   const errorNote = paramFrom(params.error);
 
-  const [accounts, posts, articles, origin, config, autopilot] = await Promise.all([
+  const [accounts, posts, articles, origin, config, autopilot, articlePanel] = await Promise.all([
     listSocialAccounts(),
     listSocialPosts(),
     listArticleOptions(),
     currentOrigin(),
     getSocialConfig(),
     getAutopilot().catch(() => null),
+    canManage ? getArticlePanel().catch(() => null) : null,
   ]);
   const aiReady = isCopyWriterConfigured(config);
   const imagesReady = cloudflareCredentials(config) !== null;
@@ -271,7 +274,7 @@ export default async function SocialPage({
                   <Sparkles className="h-4 w-4 text-cyan-700" /> AI writer
                 </span>
               }
-              description="Drafts the post, about 100 words, and its image. It is not used to write articles."
+              description="Writes the posts and their images, and the daily blog articles."
               actions={
                 <div className="flex flex-wrap gap-1.5">
                   <Pill tone={aiReady ? "green" : "slate"}>Text {aiReady ? "ready" : "off"}</Pill>
@@ -319,6 +322,49 @@ export default async function SocialPage({
                     : null
                 }
                 accountCount={accounts.data.length}
+                aiReady={aiReady}
+              />
+            </Panel>
+          )}
+
+          {canManage && articlePanel && (
+            <Panel
+              title={
+                <span className="flex items-center gap-2">
+                  <Newspaper className="h-4 w-4 text-cyan-700" /> Daily articles
+                </span>
+              }
+              description="Cloudflare plans and writes a blog article of about 1,500 words with its hero image, puts it on the blog or keeps it as a draft, and shares it on LinkedIn."
+              actions={articlePanel.settings.enabled ? <Pill tone="green">On</Pill> : <Pill tone="slate">Off</Pill>}
+              className="mb-6"
+            >
+              <ArticleAutopilot
+                settings={articlePanel.settings}
+                nextRun={articlePanel.state.nextRunAt ? formatDate(articlePanel.state.nextRunAt, { time: true }) : null}
+                lastResult={
+                  articlePanel.state.lastResult
+                    ? {
+                        ...articlePanel.state.lastResult,
+                        at: formatDate(articlePanel.state.lastResult.at, { time: true }),
+                        atMs: Date.parse(articlePanel.state.lastResult.at),
+                      }
+                    : null
+                }
+                running={articlePanel.running}
+                recent={articlePanel.recent.map((article) => ({
+                  key: article.id,
+                  title: article.title,
+                  href: article.published ? `/blog/${article.slug}` : `/admin/blog/${article.id}`,
+                  published: article.published,
+                  words: article.words,
+                  at: formatDate(article.at, { time: true }),
+                }))}
+                lastDay={articlePanel.lastDay}
+                drafts={articlePanel.drafts}
+                connected={{
+                  LINKEDIN: accounts.data.filter((a) => a.platform === "LINKEDIN").length,
+                  FACEBOOK: accounts.data.filter((a) => a.platform === "FACEBOOK").length,
+                }}
                 aiReady={aiReady}
               />
             </Panel>
