@@ -21,6 +21,12 @@
   --color-brand-accent: #0066ff;
   --color-brand-paper: #f9f8f6;
 
+  /* Poster palette, used by the homepage hero (components/home/PosterHero):
+     midnight ground, azure light, coral for the one action. */
+  --color-midnight: #010511;
+  --color-azure: #0046de;
+  --color-coral: #fe6192;
+
   /* The slate utilities every page uses now resolve to warm neutrals, which
      moves the whole site onto the editorial palette without per-file edits. */
   --color-slate-50: #faf9f7;

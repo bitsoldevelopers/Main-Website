@@ -32,13 +32,34 @@ On 2026-10-25 the owner asked for the whole site to take the look of https://ori
 - `src/components/Footer.tsx`: the reference's closing frame on every page: dark rounded panel with the "Goal → Growth" CTA and the glass spheres, a mono row of social links, the "bitsol" wordmark set huge in a grey gradient, then a slim bar with the copyright and the site links (company + legal). The four link columns of the previous footer are gone; `ClosingCta.tsx` is no longer rendered anywhere.
 - `src/components/home/editorial.tsx`: `Eyebrow`, `Tag` (`light` | `muted` | `dark`), `SectionHeading`.
 
+## Poster hero (2026-11-26)
+
+The owner sent a reference (a dark poster hero: giant condensed words either side of a neon-lit portrait, script words under them, one coral button, a row of tool logos) with three colours, and asked for "these colours and this type of home hero section". Only the hero and the bar over it changed; every section below it is still the editorial system above.
+
+| Role | Value |
+|---|---|
+| Ground | Midnight `#010511` (`--color-midnight`) |
+| Light: the glow behind the portrait | Deep Azure `#0046DE` (`--color-azure`) |
+| Action, rim light, small labels | Coral Rose `#FE6192` (`--color-coral`). The reference's swatch label reads like `#FEB192`, which is a peach; the swatch itself and the button are this pink. |
+| Big words | League Gothic, width axis at 88, uppercase |
+| Script words | Fraunces italic (`"opsz" 144, "SOFT" 100, "WONK" 1`) at half the big words' size |
+
+- `src/components/home/PosterHero.tsx` declares both fonts itself, so they are preloaded on the homepage only. The h1 is "Growth systems"; "Built to scale" is a paragraph set the same way.
+- `src/components/home/poster-hero.css` holds the layout. Three planes inside `.poster-stage`: big words (10), portrait (20), everything that must stay readable (30). The column wrappers must not get a transform, opacity or filter, or the planes collapse. Type scales with the stage (`cqw`), and the stage is capped at 1520px.
+- From 1024px it is the poster (absolute columns, portrait bottom-centre, capped at `min(89%, 56cqw)` so it never covers the words). Below that the columns dissolve into a grid: title, tagline, copy, button, portrait. The services list and the studio line show from 1024px, the platforms strip from 640px.
+- The platforms strip sits 116px above the frame's bottom edge and the studio time and email sit bottom-left, because the floating dock covers the bottom centre and the chat button the bottom-right.
+- `src/assets/home/hero-portrait.webp` (1020×967, 36 KB, alpha) is an AI-generated illustration (Magnific, free plan, so 1024px is the largest available; a sharper one needs a paid plan or another source). It is imported statically and served unoptimized. To change the figure, replace the file with another cut-out whose shoulders run off the bottom edge.
+- `Navbar.tsx` sets `nav-glass--on-dark` on the homepage until the page scrolls; `navbar.css` then re-points the tokens the bar's utilities read (`--foreground`, `--brand-accent`, two slate steps) on the three `.nav-tone` parts, puts the logo on a white disc, turns "Book a call" into an outline pill and makes the mega menu panel solid white.
+
+Verified with Puppeteer at 390×844, 820×1180, 1024×768, 1280×720, 1366×768, 1440×900 and 1920×1080: no horizontal overflow, one h1, both fonts loaded, mega menu, link and button hover states, the scrolled bar. `eslint` and `tsc --noEmit` clean.
+
 ## Homepage, section for section
 
 `src/app/(site)/page.tsx` keeps its metadata, canonical, JSON-LD (WebPage + FAQPage) and data fetching (blog posts now include `image`), and renders, in the reference's order:
 
 | # | Reference | BITSOL component | Notes |
 |---|---|---|---|
-| 1 | Hero: rounded frame, "We make / Creative Things." with a highlight band, editor-toolbar chip, iridescent 3D coins both sides, GMT clock / tagline / email | `EditorialHero` + `HeroCoins` + `HeroClock` + `CopyEmail` | Coins are CSS (conic holographic sweep on 3D-rotated circles, dark glass core, rim behind): no asset, no WebGL. The tagline sits under the chip rather than in the bottom bar because the site's floating dock covers the bottom centre. On phones the discs run in a band under the text. Email copies to the clipboard with a mailto fallback. |
+| 1 | Hero (replaced 2026-11-26, see "Poster hero" below; the reference's coin hero is no longer rendered) | `PosterHero` + `poster-hero.css` + `HeroLayer` + `HeroClock` + `CopyEmail` | Dark poster frame in the owner's second palette. `EditorialHero` and `HeroCoins` stay in the tree, unused; putting `<EditorialHero />` back in `page.tsx` restores the old opening frame. |
 | 2 | "Our clients": heading left, three drifting rows of grey logos | `Partners` | Row one is the owner's four partner claims (Meta, Microsoft, AUDI Pakistan, Shahnawaz Motors, each with its claim line); rows two and three name platforms the services run on. Text wordmarks with small glyphs, no third-party logo files. The grid tracks are `minmax(0, …)` so the `w-max` marquee cannot size the column. |
 | 3 | "Watch our reel": giant sliding serif band, centred video with a mirrored reflection | `ReelSection` (server) + `ReelMedia` + `GlassSpheres` | Drop the showreel at `public/videos/reel.mp4` (optional `reel-poster.jpg`) and it plays muted on loop, click to pause, with the band reading "Watch our reel". Until then the panel shows the glass spheres and the band reads "Strategy · Creative · Growth". |
 | 4 | "Featured work": heading + ink button, six portrait cards in two stepped columns | `PortfolioPreview` + `ParallaxImage` | First six of `lib/portfolio.ts`; 4:5 frames (the reference is 3:4, the sources are landscape); per-card width/offset presets; tags = category + two tech. Images drift ±7% on scroll. |

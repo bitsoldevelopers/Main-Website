@@ -10,7 +10,7 @@ import { Eyebrow } from "@/components/home/editorial";
 
 type Mark = { name: string; note: string; glyph: ReactNode };
 
-const MetaGlyph = (
+export const MetaGlyph = (
   <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" xmlns="http://www.w3.org/2000/svg">
     <path d="M17.8 7c-1.5 0-2.8.7-3.8 2-1-1.3-2.3-2-3.8-2C6.9 7 4 9.7 4 13s2.9 6 6.2 6c1.5 0 2.8-.7 3.8-2 1 1.3 2.3 2 3.8 2 3.3 0 6.2-2.7 6.2-6S21.1 7 17.8 7zm-7.6 9.6c-1.9 0-3.6-1.5-3.6-3.6s1.7-3.6 3.6-3.6c.9 0 1.8.4 2.4 1-1.1 1.4-1.7 3.1-1.7 4.9.1.5.6 1.3 1.3 1.3zm7.6 0c-.7 0-1.2-.8-1.3-1.3 0-1.8-.6-3.5-1.7-4.9.6-.6 1.5-1 2.4-1 1.9 0 3.6 1.5 3.6 3.6s-1.7 3.6-3.6 3.6z" />
   </svg>
@@ -41,7 +41,7 @@ const SquaresGlyph = (
   </svg>
 );
 
-const TriangleGlyph = (
+export const TriangleGlyph = (
   <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.8" xmlns="http://www.w3.org/2000/svg">
     <path d="M12 3 L21.5 20 H2.5 Z" strokeLinejoin="round" />
   </svg>
@@ -54,7 +54,7 @@ const PinGlyph = (
   </svg>
 );
 
-const NoteGlyph = (
+export const NoteGlyph = (
   <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.8" xmlns="http://www.w3.org/2000/svg">
     <path d="M14 3v12.5" strokeLinecap="round" />
     <circle cx="10" cy="16.5" r="3.5" />
@@ -68,7 +68,7 @@ const BubbleGlyph = (
   </svg>
 );
 
-const InGlyph = (
+export const InGlyph = (
   <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" xmlns="http://www.w3.org/2000/svg">
     <path d="M6.5 9.5h3v10h-3zM8 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM11.5 9.5h2.9v1.4c.5-.9 1.6-1.6 3.2-1.6 3.2 0 3.9 2 3.9 4.8v5.4h-3v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-3z" />
   </svg>

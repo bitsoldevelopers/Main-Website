@@ -43,6 +43,11 @@ export default function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
+  // The homepage opens on a dark poster hero. Until the page scrolls the bar
+  // is transparent over it, so its ink has to be light (navbar.css,
+  // `.nav-glass--on-dark`); once scrolled it is the usual paper bar.
+  const onDark = pathname === "/" && !isScrolled;
+
   // Close any open menu when the route changes. Adjusting state during render
   // (guarded by the comparison) is the React-recommended form of this.
   const [lastPathname, setLastPathname] = useState(pathname);
@@ -94,19 +99,20 @@ export default function Navbar() {
           transition={{ type: "spring", stiffness: 260, damping: 26 }}
           className={`nav-glass relative flex w-full items-center justify-between px-6 md:px-[72px] ${
             isScrolled ? "h-[72px] nav-glass--scrolled" : "h-[80px] lg:h-[96px]"
-          }`}
+          } ${onDark ? "nav-glass--on-dark" : ""}`}
         >
-          {/* Logo */}
-          <Link href="/" className="relative z-10 flex shrink-0 items-center gap-2.5">
+          {/* Logo. `nav-tone` marks the three parts of the bar that take
+              light ink over the dark hero; the mega menu panel is not one. */}
+          <Link href="/" className="nav-tone relative z-10 flex shrink-0 items-center gap-2.5">
             <span
-              className={`relative flex items-center justify-center transition-all duration-300 ${
+              className={`nav-logo-chip relative flex items-center justify-center transition-all duration-300 ${
                 isScrolled ? "h-9 w-9" : "h-10 w-10"
               }`}
             >
               <Logo className="h-full w-full" />
             </span>
             <span className="font-heading text-[22px] tracking-tight text-foreground">
-              BITSOL<span className="text-[#0066ff]">.</span>
+              BITSOL<span className="text-[var(--brand-accent)]">.</span>
             </span>
           </Link>
 
@@ -115,7 +121,7 @@ export default function Navbar() {
             ref={navRowRef}
             onMouseEnter={clearCloseTimer}
             onMouseLeave={scheduleClose}
-            className="hidden items-center lg:flex"
+            className="nav-tone hidden items-center lg:flex"
           >
             {primaryNav.map((item) =>
               item.columns ? (
@@ -180,7 +186,7 @@ export default function Navbar() {
           </AnimatePresence>
 
           {/* Right section */}
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="nav-tone flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               aria-label="Search"

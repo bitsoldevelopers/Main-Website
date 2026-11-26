@@ -1,4 +1,4 @@
-import EditorialHero from "@/components/home/EditorialHero";
+import PosterHero from "@/components/home/PosterHero";
 import Partners from "@/components/home/Partners";
 import ReelSection from "@/components/home/ReelSection";
 import PortfolioPreview from "@/components/home/PortfolioPreview";
@@ -134,7 +134,7 @@ export default async function Home() {
       <JsonLd data={webPageSchema} />
       <JsonLd data={faqSchema} />
 
-      <EditorialHero />
+      <PosterHero />
       <Partners />
       <ReelSection />
       <PortfolioPreview />

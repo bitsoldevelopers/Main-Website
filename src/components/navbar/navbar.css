@@ -13,6 +13,47 @@
   border-bottom-color: var(--border);
 }
 
+/* ─── Over the homepage's dark poster hero ───────────────────────────────── */
+/* Until the page scrolls the bar is transparent over a midnight frame, so the
+   three `.nav-tone` parts (logo, links, actions) switch to light ink by
+   re-pointing the tokens their utilities read. The mega menu panel is not a
+   `.nav-tone`, so it keeps its own paper colours. */
+.nav-glass--on-dark .nav-tone {
+  --foreground: #ffffff;
+  --brand-accent: var(--color-coral);
+  --color-slate-600: rgba(255, 255, 255, 0.8);
+  --color-slate-100: rgba(255, 255, 255, 0.12);
+}
+
+/* The mega menu panel is 90% white: over paper that reads as solid, over the
+   dark hero the headline ghosts through it. Solid white here. */
+.nav-glass--on-dark [role="menu"] > div {
+  background-color: #ffffff;
+}
+
+/* The mark's wordmark is dark ink, so it sits on a white disc here. */
+.nav-glass--on-dark .nav-logo-chip {
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.nav-glass--on-dark .nav-tone button[aria-label="Change language"]:hover {
+  color: #ffffff;
+}
+
+/* Outline pill: coral is kept for the hero's own action. */
+.nav-glass--on-dark .nav-cta-button {
+  color: #ffffff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.nav-glass--on-dark .nav-cta-button:hover {
+  color: var(--color-midnight);
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
 /* ─── Nav links: a dot under the current section, shown on hover too ─────── */
 .nav-link-underline {
   position: relative;

@@ -1,0 +1,454 @@
+/* ─── Poster hero (homepage) ─────────────────────────────────────────────────
+   A dark frame lit from the centre: midnight ground, an azure glow behind the
+   portrait, coral for the one action. Two stacked word pairs flank the figure,
+   the left one higher than the right.
+
+   Depth comes from three planes inside `.poster-stage` (a stacking context):
+     10  the big condensed words, which the portrait overlaps
+     20  the portrait
+     30  everything that must stay readable (script words, copy, CTA, list, foot)
+   The column wrappers and the h1 deliberately create no stacking context of
+   their own, so their children can sit on different planes. Keep transforms,
+   opacity and filters off the wrappers; animate the leaves.
+
+   Below 1024px the columns dissolve (`display: contents`) and the same nodes
+   flow as a grid: title, tagline, copy, action, portrait. */
+
+.poster-hero {
+  --midnight: var(--color-midnight);
+  --azure: var(--color-azure);
+  --coral: var(--color-coral);
+  /* The shared pieces dropped in here (clock, email) read these two tokens. */
+  --foreground: #ffffff;
+  --muted-foreground: rgba(255, 255, 255, 0.64);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #ffffff;
+  background-color: var(--midnight);
+  /* Where the light sits: low and wide behind the portrait on phones, higher
+     and taller on the desktop poster (overridden below). */
+  --glow-y: 64%;
+  --glow-size: 125% 56%;
+  --core-size: 70% 24%;
+  background-image:
+    radial-gradient(ellipse var(--core-size) at 50% var(--glow-y), rgba(112, 160, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(
+      ellipse var(--glow-size) at 50% var(--glow-y),
+      var(--azure) 0%,
+      rgba(0, 70, 222, 0.8) 26%,
+      rgba(0, 70, 222, 0.32) 56%,
+      transparent 82%
+    );
+}
+
+/* Fine grain over the gradient: richer than flat colour, and it hides the
+   banding dark blues show on 8-bit panels. */
+.poster-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.poster-stage {
+  /* Type scales with the stage, not the viewport, so the composition holds
+     when the frame is capped on wide screens. */
+  container-type: inline-size;
+  --big: clamp(5.25rem, 35cqw, 10.5rem);
+
+  position: relative;
+  margin-inline: auto;
+  max-width: 1520px;
+  min-height: calc(100svh - 16px);
+  padding: calc(var(--nav-height) + 14px) 20px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas:
+    "title"
+    "tagline"
+    "lede"
+    "cta"
+    "figure";
+}
+
+.poster-left,
+.poster-right {
+  display: contents;
+}
+
+/* ─── The word pairs ─────────────────────────────────────────────────────── */
+.poster-title {
+  grid-area: title;
+  margin: 0;
+}
+.poster-tagline {
+  grid-area: tagline;
+  justify-self: end;
+  margin: 0.35rem 0 0;
+  text-align: right;
+}
+
+/* Every property the site's serif heading rule sets on h1 is restated here:
+   that rule is unlayered and its values would otherwise be inherited. */
+.poster-big {
+  position: relative;
+  z-index: 10;
+  display: block;
+  font-family: var(--font-poster), "Arial Narrow", sans-serif;
+  font-size: var(--big);
+  font-style: normal;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-variation-settings: "wdth" 88;
+  letter-spacing: 0;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+.poster-script {
+  position: relative;
+  z-index: 30;
+  display: block;
+  margin-top: -0.2em;
+  font-family: var(--font-poster-script), var(--font-fraunces), Georgia, serif;
+  font-size: calc(var(--big) * 0.5);
+  font-style: italic;
+  font-weight: 400;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-transform: none;
+}
+
+/* ─── Copy and action ────────────────────────────────────────────────────── */
+.poster-lede {
+  grid-area: lede;
+  position: relative;
+  z-index: 30;
+  max-width: 21rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+.poster-note {
+  display: none;
+  position: relative;
+  z-index: 30;
+  max-width: 17rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.76);
+}
+.poster-cta {
+  grid-area: cta;
+  justify-self: start;
+  position: relative;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3rem;
+  margin-top: 1.25rem;
+  padding: 0 1.25rem 0 1.5rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--midnight);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    translate 0.25s ease;
+}
+.poster-cta:hover {
+  background: #ff86ab;
+  translate: 0 -1px;
+}
+.poster-cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+.poster-cta svg {
+  transition: translate 0.25s ease;
+}
+.poster-cta:hover svg {
+  translate: 3px 0;
+}
+
+/* ─── The portrait ───────────────────────────────────────────────────────── */
+.poster-figure {
+  grid-area: figure;
+  position: relative;
+  z-index: 20;
+  align-self: end;
+  justify-self: center;
+  /* Phones: wider than the frame, so the head reads large and the frame
+     crops the shoulders. */
+  width: min(120%, 30rem);
+  aspect-ratio: 1020 / 967;
+  margin: 0.75rem 0 -14%;
+  pointer-events: none;
+  /* The shoulders dissolve into the frame instead of ending on a hard edge. */
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 26%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 26%);
+}
+.poster-figure .hero-rise {
+  animation-duration: 1.7s;
+}
+
+/* ─── Services list (desktop only) ───────────────────────────────────────── */
+.poster-list {
+  display: none;
+}
+.poster-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.poster-list a svg {
+  opacity: 0.5;
+  transition:
+    opacity 0.2s ease,
+    translate 0.2s ease;
+}
+.poster-list a:hover,
+.poster-list a:focus-visible {
+  color: var(--coral);
+  border-bottom-color: var(--coral);
+  outline: none;
+}
+.poster-list a:hover svg,
+.poster-list a:focus-visible svg {
+  opacity: 1;
+  translate: 2px -2px;
+}
+
+/* ─── Platforms strip and the studio line ────────────────────────────────── */
+/* Centred with flex, not a translate: the entrance animation uses that property. */
+.poster-platforms {
+  display: none;
+  position: absolute;
+  inset: auto 0 1.25rem;
+  z-index: 30;
+  justify-content: center;
+  padding-inline: 1rem;
+}
+.poster-platforms > div {
+  position: relative;
+}
+.poster-platforms > div::before {
+  content: "";
+  position: absolute;
+  inset: -1.75rem -4rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(1, 5, 17, 0.62), transparent);
+}
+.poster-platforms-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--coral);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.poster-platforms-label::before,
+.poster-platforms-label::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+.poster-platforms-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.poster-platforms-row li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.poster-platforms-row li + li {
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.poster-meta {
+  display: none;
+  position: absolute;
+  left: var(--gutter);
+  bottom: 1.75rem;
+  z-index: 30;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.poster-meta-rule {
+  width: 1.25rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ─── Tablet: the two word pairs share a row ─────────────────────────────── */
+@media (min-width: 40rem) {
+  .poster-stage {
+    --big: clamp(8rem, 21cqw, 11.5rem);
+    padding-inline: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "title tagline"
+      "lede lede"
+      "cta cta"
+      "figure figure";
+  }
+  .poster-tagline {
+    margin-top: 3.5rem;
+  }
+  .poster-figure {
+    width: min(100%, 46rem);
+    margin-bottom: 0;
+  }
+  /* Clear of the floating dock, which is fixed to the viewport's bottom edge. */
+  .poster-platforms {
+    display: flex;
+    bottom: 7.25rem;
+  }
+}
+
+/* ─── Desktop: the poster ────────────────────────────────────────────────── */
+@media (min-width: 64rem) {
+  .poster-hero {
+    --glow-y: 36%;
+    --glow-size: 64% 78%;
+    --core-size: 30% 40%;
+  }
+  .poster-stage {
+    --big: clamp(10rem, 16.5cqw, 15.625rem);
+    --gutter: 4rem;
+    display: block;
+    min-height: 0;
+    height: clamp(700px, calc(100svh - 16px), 940px);
+    padding: 0;
+  }
+
+  .poster-left,
+  .poster-right {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+  }
+  .poster-left {
+    left: var(--gutter);
+    top: 18.5%;
+    align-items: flex-start;
+  }
+  .poster-right {
+    right: var(--gutter);
+    top: 26.5%;
+    align-items: flex-end;
+  }
+  .poster-tagline {
+    margin: 0;
+  }
+
+  .poster-lede {
+    max-width: 19rem;
+    margin-top: 1.6rem;
+  }
+  .poster-note {
+    display: block;
+  }
+  .poster-cta {
+    margin-top: 1.5rem;
+  }
+
+  .poster-figure {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: auto;
+    /* 89% of the frame, but never wider than the gap between the two word
+       pairs: on a narrow, tall stage the head would cover them. */
+    height: min(89%, 56cqw);
+    margin: 0;
+    translate: -50% 0;
+  }
+
+  .poster-list {
+    display: block;
+    position: relative;
+    z-index: 30;
+    width: 13.5rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .poster-meta {
+    display: flex;
+  }
+}
+
+/* Narrow desktop: keep the copy clear of the portrait. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .poster-lede {
+    max-width: 16.5rem;
+  }
+  .poster-note {
+    max-width: 15rem;
+  }
+  /* The dock reaches into the bottom-left corner here: keep the time only. */
+  .poster-meta-rule,
+  .poster-meta a {
+    display: none;
+  }
+}
+
+/* Short desktop viewports: tighten the list so it clears the foot. */
+@media (min-width: 64rem) and (max-height: 800px) {
+  .poster-list {
+    margin-top: 1.25rem;
+  }
+  .poster-list a {
+    padding: 0.42rem 0;
+  }
+}
