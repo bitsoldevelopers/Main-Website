@@ -21,7 +21,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-black dark:text-brand-muted text-xl"
+            className="text-slate-700 dark:text-brand-muted text-xl"
           >
             Whether you&apos;re looking for AI automation, a futuristic web engine, or custom trading tech, our architects are ready to help.
           </motion.p>
@@ -47,9 +47,9 @@ export default function ContactPage() {
                 <div>
                   <h4 className="text-slate-900 dark:text-white font-bold text-lg mb-1">{item.title}</h4>
                   {item.icon === MapPin ? (
-                    <p className="text-black dark:text-brand-white font-medium mb-1">{item.val}</p>
+                    <p className="text-slate-700 dark:text-brand-white font-medium mb-1">{item.val}</p>
                   ) : (
-                    <a href={item.icon === Phone ? `tel:${item.val.replace(/\s+/g, '')}` : `mailto:${item.val}`} className="text-black dark:text-brand-white font-medium mb-1 hover:text-brand-cyan transition-colors block">{item.val}</a>
+                    <a href={item.icon === Phone ? `tel:${item.val.replace(/\s+/g, '')}` : `mailto:${item.val}`} className="text-slate-700 dark:text-brand-white font-medium mb-1 hover:text-brand-cyan transition-colors block">{item.val}</a>
                   )}
                   <p className="text-brand-muted text-sm">{item.sub}</p>
                 </div>
@@ -64,7 +64,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <h4 className="text-slate-900 dark:text-white font-bold text-lg mb-1">Office Hours</h4>
-                <p className="text-black dark:text-brand-white font-medium mb-1">
+                <p className="text-slate-700 dark:text-brand-white font-medium mb-1">
                   Monday to Friday, 9:00 AM – 6:00 PM
                 </p>
                 <p className="text-brand-muted text-sm">

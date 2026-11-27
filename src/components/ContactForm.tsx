@@ -73,7 +73,7 @@ export function ContactForm() {
           <CheckCircle className="w-10 h-10" />
         </div>
         <h3 className="text-3xl font-bold mb-4 text-slate-900 dark:text-white">Inquiry Received</h3>
-        <p className="text-black dark:text-brand-muted text-lg mb-8">
+        <p className="text-slate-700 dark:text-brand-muted text-lg mb-8">
           Your inquiry has been stored. One of our architects will contact you within 24 hours.
         </p>
         <Button variant="outline" onClick={() => setIsSubmitted(false)}>Send Another Message</Button>
@@ -90,7 +90,7 @@ export function ContactForm() {
             required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
+            className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
             placeholder="John Doe"
           />
         </div>
@@ -101,7 +101,7 @@ export function ContactForm() {
             type="email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
+            className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
             placeholder="john@company.com"
           />
         </div>
@@ -114,7 +114,7 @@ export function ContactForm() {
             type="tel"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
+            className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
             placeholder="+92 300 1234567"
           />
         </div>
@@ -123,7 +123,7 @@ export function ContactForm() {
           <input
             value={formData.company}
             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-            className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
+            className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
             placeholder="Your company"
           />
         </div>
@@ -148,7 +148,7 @@ export function ContactForm() {
         <select 
           value={formData.service}
           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-          className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
+          className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
         >
           <option value="ai">AI Automation</option>
           <option value="marketing">Digital Marketing</option>
@@ -166,7 +166,7 @@ export function ContactForm() {
           rows={4}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
+          className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-colors text-slate-900 dark:text-white"
           placeholder="Tell us about your project goals..."
         />
       </div>

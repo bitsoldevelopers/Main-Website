@@ -130,7 +130,7 @@ export default async function ServiceDetailPage({
               <h1 className="text-5xl md:text-7xl font-bold mb-8 text-slate-900 dark:text-white">
                 {service.title}<span className="text-brand-cyan">.</span>
               </h1>
-              <p className="text-xl text-black dark:text-brand-muted leading-relaxed mb-12">
+              <p className="text-xl text-slate-700 dark:text-brand-muted leading-relaxed mb-12">
                 {service.fullDesc}
               </p>
 

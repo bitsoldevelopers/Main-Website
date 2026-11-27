@@ -41,7 +41,7 @@ const courses = [
 
 export default function CoursesClient() {
   return (
-    <div className="pt-32 pb-24 bg-white dark:bg-brand-dark">
+    <div className="pt-32 pb-24">
       <div className="container mx-auto px-6 text-center mb-20">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
@@ -68,7 +68,7 @@ export default function CoursesClient() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
-            className="flex flex-col overflow-hidden group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 dark:backdrop-blur-xl hover:border-brand-purple/50 transition-all shadow-lg dark:shadow-none"
+            className="poster-card flex flex-col overflow-hidden group rounded-[1.5rem]"
           >
             <div className="h-60 relative overflow-hidden">
               <Image
@@ -80,7 +80,7 @@ export default function CoursesClient() {
               />
               <div className="absolute top-4 left-4 flex gap-2">
                 {course.tags.map((tag, j) => (
-                  <Badge key={j} className="bg-white/80 dark:bg-brand-dark/80 backdrop-blur-md border-slate-200 dark:border-white/10 text-brand-purple dark:text-brand-cyan">
+                  <Badge key={j} className="bg-midnight/70 backdrop-blur-md border-white/15 text-white">
                     {tag}
                   </Badge>
                 ))}
@@ -114,7 +114,7 @@ export default function CoursesClient() {
                   </div>
                   <span className="text-2xl font-bold text-slate-900 dark:text-white">{course.price}</span>
                 </div>
-                <Button className="w-full bg-brand-purple hover:bg-brand-purple/90 text-white rounded-xl py-6 font-bold text-lg">
+                <Button variant="outline" className="w-full">
                   Enroll Now
                 </Button>
               </div>
@@ -146,13 +146,13 @@ export default function CoursesClient() {
           </div>
           <div className="relative">
             <div className="absolute -inset-4 bg-brand-cyan/20 blur-3xl rounded-full" />
-            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 dark:backdrop-blur-xl p-10 relative z-10 text-center shadow-lg dark:shadow-none">
+            <div className="poster-card rounded-[1.5rem] p-10 relative z-10 text-center">
               <BookOpen className="w-20 h-20 text-brand-cyan mx-auto mb-6" />
               <h3 className="text-3xl font-bold mb-4 text-slate-900 dark:text-white">Student Community</h3>
               <p className="text-slate-500 dark:text-brand-muted mb-8">
                 Join 5,000+ students already mastering the digital skills that matter.
               </p>
-              <Button variant="outline" className="border-brand-cyan text-brand-cyan rounded-full px-10">
+              <Button className="px-10">
                 Join Discord Community
               </Button>
             </div>

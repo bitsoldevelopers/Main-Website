@@ -81,7 +81,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             </div>
 
             <h3 className="text-3xl font-bold mb-6">The Challenge & Solution</h3>
-            <p className="text-xl text-black dark:text-brand-muted leading-relaxed mb-12">
+            <p className="text-xl text-slate-700 dark:text-brand-muted leading-relaxed mb-12">
               {project.fullDesc}
             </p>
           </div>

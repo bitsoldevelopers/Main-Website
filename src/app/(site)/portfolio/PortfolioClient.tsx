@@ -24,7 +24,7 @@ export default function PortfolioPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="text-xl text-black dark:text-brand-muted max-w-3xl mx-auto"
+          className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto"
         >
           A master collection of our most ambitious engineering feats, from neural networks to high-frequency trading ecosystems.
         </motion.p>
@@ -69,7 +69,7 @@ export default function PortfolioPage() {
                   <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white group-hover:text-brand-cyan transition-colors">
                     {project.title}
                   </h2>
-                  <p className="text-black dark:text-brand-muted text-lg mb-8 leading-relaxed">
+                  <p className="text-slate-700 dark:text-brand-muted text-lg mb-8 leading-relaxed">
                     {project.desc}
                   </p>
 
@@ -83,7 +83,7 @@ export default function PortfolioPage() {
                   </div>
 
                   <Link href={`/portfolio/${project.slug}`} className="w-full">
-                    <Button variant="brand" className="w-full rounded-full py-6 text-lg font-bold group/btn">
+                    <Button variant="outline" className="w-full group/btn">
                       View Case Study <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
                     </Button>
                   </Link>

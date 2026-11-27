@@ -13,11 +13,11 @@ interface LegalPageProps {
 }
 
 const icons = {
-  terms: <Scale className="w-12 h-12 text-brand-cyan" />,
+  terms: <Scale className="w-12 h-12 text-azure-soft" />,
   privacy: <ShieldCheck className="w-12 h-12 text-brand-purple" />,
-  cookies: <Cookie className="w-12 h-12 text-brand-cyan" />,
+  cookies: <Cookie className="w-12 h-12 text-azure-soft" />,
   compliance: <FileCheck className="w-12 h-12 text-brand-purple" />,
-  refund: <RotateCcw className="w-12 h-12 text-brand-cyan" />,
+  refund: <RotateCcw className="w-12 h-12 text-azure-soft" />,
 };
 
 export function LegalPage({ title, lastUpdated, icon, children }: LegalPageProps) {
@@ -33,13 +33,13 @@ export function LegalPage({ title, lastUpdated, icon, children }: LegalPageProps
           animate={{ opacity: 1, y: 0 }}
           className="mb-16"
         >
-          <div className="mb-6 p-4 bg-brand-cyan/10 w-fit rounded-2xl border border-brand-cyan/20">
+          <div className="mb-6 p-4 bg-white/[0.05] w-fit rounded-2xl border border-white/15">
             {icons[icon]}
           </div>
           <h1 className="text-4xl md:text-6xl font-bold mb-4 text-slate-900 dark:text-white">
             {title}<span className="text-brand-cyan">.</span>
           </h1>
-          <p className="text-brand-muted font-bold text-sm uppercase tracking-widest">
+          <p className="type-caps text-[11px] text-muted-foreground">
             Last Updated: {lastUpdated}
           </p>
         </motion.div>
@@ -48,11 +48,7 @@ export function LegalPage({ title, lastUpdated, icon, children }: LegalPageProps
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="prose prose-lg dark:prose-invert prose-brand max-w-none 
-            prose-headings:text-slate-900 dark:prose-headings:text-white 
-            prose-p:text-slate-600 dark:prose-p:text-brand-muted
-            prose-strong:text-brand-cyan
-            prose-li:text-slate-600 dark:prose-li:text-brand-muted"
+          className="blog-content"
         >
           {children}
         </motion.div>

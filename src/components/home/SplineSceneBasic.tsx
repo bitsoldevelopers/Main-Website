@@ -48,7 +48,7 @@ export function SplineSceneBasic() {
             Grow Your Business with{" "}
             <span className="text-brand-cyan">BITSOL Marketing</span>
           </h1>
-          <p className="mt-4 text-black dark:text-neutral-300 max-w-lg text-lg leading-relaxed mb-10">
+          <p className="mt-4 text-slate-700 dark:text-neutral-300 max-w-lg text-lg leading-relaxed mb-10">
             Result-driven SEO, social media marketing, and web solutions that help brands rank higher, generate leads, and increase revenue.
           </p>
 

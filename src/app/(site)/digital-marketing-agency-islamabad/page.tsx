@@ -129,7 +129,7 @@ export default function IslamabadPage() {
               Digital Marketing Agency{" "}
               <span className="text-gradient">Islamabad</span>
             </h1>
-            <p className="text-xl text-black dark:text-brand-muted max-w-3xl mx-auto mb-12">
+            <p className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto mb-12">
               BITSOL Marketing delivers AI-powered digital marketing for businesses in Islamabad and Rawalpindi. From local SEO and paid ads to AI automation and professional web development — we help twin-cities businesses grow faster, smarter, and more profitably.
             </p>
             <div className="flex flex-col md:flex-row gap-4 justify-center">
@@ -139,7 +139,7 @@ export default function IslamabadPage() {
                 </Button>
               </Link>
               <Link href="/services">
-                <Button variant="outline" size="lg" className="rounded-full px-10 border-brand-purple text-slate-900 dark:text-white hover:bg-brand-purple/10">
+                <Button variant="outline" size="lg" className="px-10">
                   View All Services
                 </Button>
               </Link>

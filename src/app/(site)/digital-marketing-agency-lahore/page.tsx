@@ -132,7 +132,7 @@ export default function LahorePage() {
               Digital Marketing Agency{" "}
               <span className="text-gradient">Lahore</span>
             </h1>
-            <p className="text-xl text-black dark:text-brand-muted max-w-3xl mx-auto mb-12">
+            <p className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto mb-12">
               BITSOL Marketing is Lahore&apos;s AI-powered digital marketing agency. We grow Lahore businesses with intelligent SEO, high-ROAS paid ads, WhatsApp automation, and conversion-first web development — all measured, all accountable.
             </p>
             <div className="flex flex-col md:flex-row gap-4 justify-center">
@@ -142,7 +142,7 @@ export default function LahorePage() {
                 </Button>
               </Link>
               <Link href="/services">
-                <Button variant="outline" size="lg" className="rounded-full px-10 border-brand-purple text-slate-900 dark:text-white hover:bg-brand-purple/10">
+                <Button variant="outline" size="lg" className="px-10">
                   View All Services
                 </Button>
               </Link>

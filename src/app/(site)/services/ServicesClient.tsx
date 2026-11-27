@@ -32,7 +32,7 @@ export default function ServicesPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="text-xl text-black dark:text-brand-muted max-w-3xl mx-auto"
+          className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto"
         >
           Full-service AI digital marketing for businesses in Pakistan and globally — SEO, paid ads, automation, web development, mobile apps, and trading technology.
         </motion.p>
@@ -60,7 +60,7 @@ export default function ServicesPage() {
                   </div>
 
                   <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">{service.title}</h2>
-                  <p className="text-black dark:text-brand-muted text-lg mb-8 leading-relaxed flex-grow">
+                  <p className="text-slate-700 dark:text-brand-muted text-lg mb-8 leading-relaxed flex-grow">
                     {service.desc}
                   </p>
 
@@ -75,7 +75,7 @@ export default function ServicesPage() {
 
                   <div className="flex flex-col gap-3">
                     <Link href={`/services/${service.slug}`} className="w-full">
-                      <Button variant="brand" className="w-full rounded-full py-6 text-lg font-bold">
+                      <Button variant="outline" className="w-full">
                         Explore {service.title} <ArrowRight className="ml-2 w-5 h-5" />
                       </Button>
                     </Link>
@@ -85,7 +85,7 @@ export default function ServicesPage() {
                       rel="noopener noreferrer"
                       className="w-full"
                     >
-                      <Button variant="outline" className="w-full rounded-full py-6 text-lg font-bold border-green-500 text-green-600 hover:bg-green-500/10 dark:text-green-400">
+                      <Button variant="ghost" className="w-full text-green-400 hover:bg-green-400/10 hover:text-green-300">
                         <DIcons.WhatsApp className="mr-2 w-5 h-5" /> Order via WhatsApp
                       </Button>
                     </a>
@@ -121,7 +121,7 @@ export default function ServicesPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-lg text-black dark:text-brand-muted max-w-2xl mx-auto"
+            className="text-lg text-slate-700 dark:text-brand-muted max-w-2xl mx-auto"
           >
             Choose the package that fits your growth stage. Every plan includes onboarding, monthly reporting, and access to our AI toolkit.
           </motion.p>

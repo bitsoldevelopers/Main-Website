@@ -9,7 +9,7 @@ type Project = (typeof projects)[number];
 
 /**
  * "Featured work": the heading block top-left, then six portrait cards in
- * two columns that step down the page, each a white frame around the image
+ * two columns that step down the page, each a raised frame around the image
  * with the name, a line and the tags beneath. The right column starts level
  * with the heading, the left one below it, and the widths and offsets vary
  * from card to card as they do in the reference.
@@ -29,7 +29,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
   return (
     <article className={cn("w-full", LAYOUT[index])}>
       <Link href={`/portfolio/${project.slug}`} className="group block">
-        <div className="rounded-[28px] border border-black/[0.06] bg-white p-1.5 shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-shadow duration-500 group-hover:shadow-[0_30px_60px_-30px_rgba(20,20,20,0.35)]">
+        <div className="poster-card rounded-[28px] p-1.5">
           <ParallaxImage
             src={project.image}
             alt={project.title}
@@ -41,7 +41,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
           />
         </div>
         <div className="px-2.5 pt-7">
-          <h3 className="text-[30px] leading-tight md:text-[34px]">{project.title}</h3>
+          <h3 className="text-[24px] leading-tight md:text-[28px]">{project.title}</h3>
           <p className="mt-2.5 max-w-md text-[16px] leading-relaxed text-muted-foreground">{project.desc}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {tags.map((tag) => (
@@ -66,7 +66,7 @@ export default function PortfolioPreview() {
           <div className="flex flex-col gap-16 lg:gap-24">
             <div className="max-w-[560px]">
               <Eyebrow className="mb-7">Featured work</Eyebrow>
-              <h2 className="text-[38px] leading-[1.04] sm:text-5xl md:text-[56px]">
+              <h2 className="display-lg">
                 Selected projects built with ambitious businesses and bold teams
               </h2>
               <Link href="/contact" className="mt-9 inline-block">

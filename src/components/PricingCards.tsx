@@ -23,7 +23,7 @@ export default function PricingCards() {
           >
             {plan.popular && (
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                <span className="bg-brand-cyan text-black text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">
+                <span className="type-caps bg-coral text-midnight text-[10px] px-4 py-1.5 rounded-full">
                   Most Popular
                 </span>
               </div>
@@ -45,11 +45,11 @@ export default function PricingCards() {
                 </p>
 
                 <div className="flex items-end gap-1 mb-8">
-                  <span className="text-5xl font-bold text-slate-900 dark:text-white">
+                  <span className="font-heading text-[72px] text-foreground">
                     {plan.price}
                   </span>
                   {plan.period && (
-                    <span className="text-brand-muted mb-2">{plan.period}</span>
+                    <span className="text-brand-muted mb-1">{plan.period}</span>
                   )}
                 </div>
 
@@ -75,7 +75,7 @@ export default function PricingCards() {
                 >
                   <Button
                     variant={plan.popular ? "brand" : "outline"}
-                    className="w-full rounded-full py-6 text-base font-bold group"
+                    className="w-full h-12 group"
                   >
                     <DIcons.WhatsApp className="w-4 h-4 mr-2" />
                     {plan.name === "Enterprise" ? "Get a Custom Quote" : "Order via WhatsApp"}

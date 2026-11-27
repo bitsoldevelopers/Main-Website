@@ -38,7 +38,7 @@ export function FloatingSearch() {
         className={`w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-colors duration-500 border-4 border-white dark:border-[#141414] ${
           isExpanded 
           ? "bg-brand-purple text-white" 
-          : "bg-white dark:bg-white/10 backdrop-blur-xl text-slate-900 dark:text-brand-cyan"
+          : "bg-card dark:bg-white/10 backdrop-blur-xl text-slate-900 dark:text-brand-cyan"
         }`}
       >
         {isExpanded ? <X className="w-6 h-6" /> : <Search className="w-6 h-6" />}

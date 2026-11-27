@@ -49,7 +49,7 @@ export default function ReelMedia({ src, poster }: { src: string | null; poster?
         onClick={src ? toggle : undefined}
         aria-label={src ? (paused ? "Play the reel" : "Pause the reel") : undefined}
         tabIndex={src ? 0 : -1}
-        className={`relative block aspect-[16/8.6] w-full overflow-hidden rounded-[24px] bg-[#111] shadow-[0_40px_80px_-40px_rgba(20,20,20,0.5)] ${
+        className={`relative block aspect-[16/8.6] w-full overflow-hidden rounded-[24px] bg-midnight shadow-[0_50px_120px_-50px_rgba(0,70,222,0.95)] ring-1 ring-white/10 ${
           src ? "cursor-pointer" : "cursor-default"
         }`}
       >

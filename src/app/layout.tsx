@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist_Mono, Inter, Montserrat } from "next/font/google";
+import { Geist_Mono, Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
-// Editorial type system: Fraunces for display headings, Inter for text,
-// Geist Mono for eyebrow labels and small data.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: "variable",
-  axes: ["opsz", "SOFT", "WONK"],
-  display: "swap",
-});
-
+// Inter for text, Geist Mono for small labels and data. The public site adds
+// its two display faces in app/(site)/layout.tsx.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -246,7 +238,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
       </head>
       <body
-        className={`${fraunces.variable} ${inter.variable} ${geistMono.variable} ${montserrat.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${geistMono.variable} ${montserrat.variable} font-sans antialiased bg-background text-foreground`}
         suppressHydrationWarning
       >
         <noscript>
@@ -257,8 +249,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             className="hidden invisible"
           />
         </noscript>
-        {/* The editorial theme is light only, so the visitor's OS preference
-            and the old toggle no longer switch the palette. */}
+        {/* One palette per area (the public site's is dark, set in CSS on
+            `.site-poster`), so the visitor's OS preference and the old toggle
+            switch nothing: the provider stays on "light" and the `dark:`
+            variants never apply. */}
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

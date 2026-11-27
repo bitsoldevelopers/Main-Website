@@ -56,11 +56,11 @@ export default function StatsRow() {
             const { n, suffix } = parse(stat.value);
             return (
               <div key={stat.label} className="flex flex-1 flex-col items-center px-8 py-7 text-center sm:py-2">
-                <dd className="flex items-baseline gap-1.5 font-heading text-[52px] leading-none md:text-[60px]">
+                <dd className="flex items-baseline gap-1.5 font-heading text-[84px] md:text-[108px]">
                   <Counter n={n} />
-                  <span className="text-[34px] text-[var(--brand-accent)] md:text-[38px]">{suffix}</span>
+                  <span className="text-[54px] text-[var(--brand-accent)] md:text-[68px]">{suffix}</span>
                 </dd>
-                <dt className="mt-3 text-[15px] text-muted-foreground">{stat.label}</dt>
+                <dt className="type-caps mt-3 text-[11px] text-muted-foreground">{stat.label}</dt>
               </div>
             );
           })}

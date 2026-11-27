@@ -1,4 +1,42 @@
-# Editorial Theme — Handover
+# Site Theme — Handover
+
+> **Current theme: the poster theme (2026-11-27), described first.** The editorial (paper and ink) system below it is what the public site looked like from 2026-10-25 to 2026-11-26. Its section structure and component files are still in use; its colours and type are not. Its values are now only the light defaults that the admin panel and the unsubscribe page read.
+
+## Poster theme, site-wide (2026-11-27)
+
+The day after the poster hero went live the owner asked for "the whole website" to be designed with the same theme. Every public page now sits on the hero's palette and type.
+
+| Role | Value |
+|---|---|
+| Ground | Midnight `#010511` (`--background`, `bg-midnight`) |
+| Raised surfaces (cards, panels, popovers) | `--card` `#070e26`, `--popover` `#0a1230`, hairline `rgba(255,255,255,0.1)` |
+| Light | Deep Azure `#0046DE`: glows, lit frames, fills. Never text; `azure-soft` `#7aa2ff` is the text-safe tint. |
+| Action and labels | Coral Rose `#FE6192`: one filled action per view, the small-capital labels, focus rings. Card-level buttons are outline pills. |
+| Text | white; secondary `#a2abc4` (`text-muted-foreground`, `text-slate-600`) |
+| Display (h1, h2, `.font-heading`) | League Gothic, width axis 88, uppercase, line-height 0.95 |
+| Script word | Fraunces italic. Any `em`, `i`, `.italic`, `.text-gradient` or accent-coloured span inside an h1 or h2 takes it, in the heading's own colour. `type-script` sets it elsewhere (the testimonial quotes). |
+| h3 and below, body | Inter |
+| Labels, buttons, list rows | small capitals: Inter 600, 0.12–0.14em tracking (`type-caps`; every `Button` gets it) |
+
+How it is wired:
+
+- **Scope.** `app/(site)/layout.tsx` puts `site-poster` on the site's root element together with the two font variables (`--font-poster`, `--font-poster-script`), so only the public site downloads the faces. `globals.css` ("Poster theme") re-points the shadcn tokens, the whole slate scale and the old brand names on that element. The admin panel is outside it and unchanged.
+- **The slate scale is turned over, not replaced.** `text-slate-900` is still "ink" (near-white here) and `bg-slate-50` still "the faintest surface" (near-midnight). A literal dark fill therefore needs `bg-midnight` or `bg-card`, never `bg-slate-900`; a literal light one `bg-white`.
+- **Old brand names.** `brand-cyan` and `brand-accent` are coral, `brand-purple` is `azure-soft`, `brand-dark` and `brand-slate` are the ground and the raised surface, `brand-muted` the secondary text.
+- **The `dark:` variants** that older sections carry never apply (the theme provider forces "light"); they are dead classes, left in place.
+- **Heading sizes.** A condensed face needs more height, so on an h1 or h2 the size tokens behind `text-2xl` … `text-8xl` are larger and fluid. New headings can use `display-xl`, `display-lg` or `display-md` instead.
+- **Helpers** (components layer, so utilities still override them): `poster-panel` (a lit frame; `--glow-x` / `--glow-y` move the light), `poster-card` (what `GlowingCard` renders), `poster-row`, `type-caps`, `type-script`.
+- **Top-of-page light.** `.site-poster main::before` paints an azure glow behind the first screen of every page; the homepage hero's own frame covers it.
+- **Overlays** (mobile menu, search) portal into `.site-poster`, not `<body>`, or they would fall back to the light defaults (`NavPortal.tsx`).
+- **Navbar.** One tone now: white ink, coral dot, midnight glass once scrolled, outline "Book a call". The `onDark` switch and `.nav-tone` are gone.
+- **Border colours.** The unlayered `* { border-color: var(--border) }` in `globals.css` was removed: it outranked every `border-*` colour utility on the site. The default still comes from the base layer.
+- **Legal pages** use `blog-content` for their body (the `prose` classes they carried never had a plugin behind them). `blog-content` is written against the tokens, so it is dark on the site and light in the admin's article preview.
+
+Verified on 2026-11-27 with Puppeteer on all 22 public pages at 1440×900 and 390×844: every page 200, one h1, no horizontal overflow, no text under 4.5:1 against the colour behind it (3:1 from 24px) apart from the decorative reel band; mega menu, language list, search, chat panel, contact popup and the phone menu sheet checked open. `/admin/login` and `/unsubscribe` unchanged. `eslint` and `tsc --noEmit` clean.
+
+Not done: the share image (`app/opengraph-image.tsx`) still shows the older dark hero; there is no themed 404 page (Next's default renders on the light root).
+
+# Editorial Theme (2026-10-25 to 2026-11-26)
 
 On 2026-10-25 the owner asked for the whole site to take the look of https://orionix.framer.website/, and later the same day pasted that page's source and asked for the landing page to be reverse-engineered and rebuilt the same way for BITSOL. This document records what that look is, how it is wired into the codebase, what changed, and how it was verified. It supersedes the seven-scene homepage described in `homepage-handover.md`.
 
@@ -44,12 +82,12 @@ The owner sent a reference (a dark poster hero: giant condensed words either sid
 | Big words | League Gothic, width axis at 88, uppercase |
 | Script words | Fraunces italic (`"opsz" 144, "SOFT" 100, "WONK" 1`) at half the big words' size |
 
-- `src/components/home/PosterHero.tsx` declares both fonts itself, so they are preloaded on the homepage only. The h1 is "Growth systems"; "Built to scale" is a paragraph set the same way.
+- `src/components/home/PosterHero.tsx`: the h1 is "Growth systems"; "Built to scale" is a paragraph set the same way. (It declared both fonts itself until 2026-11-27; the site layout loads them now.)
 - `src/components/home/poster-hero.css` holds the layout. Three planes inside `.poster-stage`: big words (10), portrait (20), everything that must stay readable (30). The column wrappers must not get a transform, opacity or filter, or the planes collapse. Type scales with the stage (`cqw`), and the stage is capped at 1520px.
 - From 1024px it is the poster (absolute columns, portrait bottom-centre, capped at `min(89%, 56cqw)` so it never covers the words). Below that the columns dissolve into a grid: title, tagline, copy, button, portrait. The services list and the studio line show from 1024px, the platforms strip from 640px.
 - The platforms strip sits 116px above the frame's bottom edge and the studio time and email sit bottom-left, because the floating dock covers the bottom centre and the chat button the bottom-right.
 - `src/assets/home/hero-portrait.webp` (1020×967, 36 KB, alpha) is an AI-generated illustration (Magnific, free plan, so 1024px is the largest available; a sharper one needs a paid plan or another source). It is imported statically and served unoptimized. To change the figure, replace the file with another cut-out whose shoulders run off the bottom edge.
-- `Navbar.tsx` sets `nav-glass--on-dark` on the homepage until the page scrolls; `navbar.css` then re-points the tokens the bar's utilities read (`--foreground`, `--brand-accent`, two slate steps) on the three `.nav-tone` parts, puts the logo on a white disc, turns "Book a call" into an outline pill and makes the mega menu panel solid white.
+- Until 2026-11-27 `Navbar.tsx` set `nav-glass--on-dark` on the homepage until the page scrolled, and `navbar.css` re-pointed the bar's tokens on three `.nav-tone` parts. With the whole site dark that switch was removed; the bar has one tone (see the first section).
 
 Verified with Puppeteer at 390×844, 820×1180, 1024×768, 1280×720, 1366×768, 1440×900 and 1920×1080: no horizontal overflow, one h1, both fonts loaded, mega menu, link and button hover states, the scrolled bar. `eslint` and `tsc --noEmit` clean.
 

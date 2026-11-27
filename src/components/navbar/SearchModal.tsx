@@ -63,7 +63,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[360] flex items-start justify-center bg-slate-950/50 backdrop-blur-sm px-4 pt-[15vh]"
+          className="fixed inset-0 z-[360] flex items-start justify-center bg-midnight/75 backdrop-blur-sm px-4 pt-[15vh]"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -76,9 +76,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             transition={{ type: "spring", stiffness: 340, damping: 30 }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleKeyDown}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl dark:bg-[#141414] dark:border-white/10"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-popover shadow-[0_40px_100px_-30px_rgba(0,70,222,0.9)]"
           >
-            <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-4 dark:border-white/10">
+            <div className="flex items-center gap-3 border-b border-white/12 px-5 py-4">
               <Search className="h-5 w-5 shrink-0 text-slate-400" />
               <input
                 ref={inputRef}
@@ -88,14 +88,14 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                   setActiveIndex(0);
                 }}
                 placeholder="Search services, solutions, pages…"
-                className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+                className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-slate-400"
                 aria-label="Search"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+                className="rounded-md p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-foreground"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -116,8 +116,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                   onMouseEnter={() => setActiveIndex(i)}
                   className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm transition-colors ${
                     i === activeIndex
-                      ? "bg-[#0066ff]/10 text-[#0066ff] dark:bg-brand-cyan/10 dark:text-brand-cyan"
-                      : "text-slate-700 dark:text-slate-200"
+                      ? "bg-white/[0.08] text-coral"
+                      : "text-slate-700"
                   }`}
                 >
                   <span className="font-medium">{page.title}</span>

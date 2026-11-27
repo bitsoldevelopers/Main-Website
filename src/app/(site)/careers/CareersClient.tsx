@@ -141,7 +141,7 @@ export default function CareersClient() {
             <Sparkles className="w-3.5 h-3.5" />
             We Are Hiring
           </span>
-          <h1 className="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-slate-900 to-slate-500 dark:from-neutral-50 dark:to-neutral-400 mb-8 leading-tight">
+          <h1 className="text-5xl md:text-7xl mb-8 text-foreground">
             Join the Architects of <span className="text-gradient">Digital Innovation</span>
           </h1>
           <p className="text-slate-600 dark:text-brand-muted text-lg leading-relaxed max-w-2xl mx-auto">
@@ -254,10 +254,10 @@ export default function CareersClient() {
                       </div>
                     </div>
 
-                    <Button 
-                      variant="brand" 
-                      size="lg" 
-                      className="rounded-full px-8 shrink-0 group self-end md:self-auto"
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      className="shrink-0 group self-end md:self-auto"
                       onClick={() => handleApplyClick(role.id)}
                     >
                       Apply Now <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -323,7 +323,7 @@ export default function CareersClient() {
                           type="text"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
+                          className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
                           placeholder="Adnan Bashir"
                         />
                       </div>
@@ -335,7 +335,7 @@ export default function CareersClient() {
                           type="email"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
+                          className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
                           placeholder="adnan@company.com"
                         />
                       </div>
@@ -348,10 +348,10 @@ export default function CareersClient() {
                         title="Target Career Path Select"
                         value={formData.role}
                         onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                        className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
+                        className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
                       >
                         {roles.map((role) => (
-                          <option key={role.id} value={role.id} className="bg-white dark:bg-brand-dark text-slate-900 dark:text-white">
+                          <option key={role.id} value={role.id} className="bg-card dark:bg-brand-dark text-slate-900 dark:text-white">
                             {role.title}
                           </option>
                         ))}
@@ -369,7 +369,7 @@ export default function CareersClient() {
                         type="url"
                         value={formData.portfolio}
                         onChange={(e) => setFormData({ ...formData, portfolio: e.target.value })}
-                        className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
+                        className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
                         placeholder="https://linkedin.com/in/username"
                       />
                     </div>
@@ -382,7 +382,7 @@ export default function CareersClient() {
                         rows={4}
                         value={formData.pitch}
                         onChange={(e) => setFormData({ ...formData, pitch: e.target.value })}
-                        className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
+                        className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-4 outline-none focus:border-brand-cyan transition-all text-slate-900 dark:text-white text-sm"
                         placeholder="Tell us about a cool project you engineered or how you drive search engine rankings..."
                       />
                     </div>

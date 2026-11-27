@@ -136,9 +136,9 @@ export default function RadialOrbitalTimeline({
   const getStatusStyles = (status: TimelineItem["status"]): string => {
     switch (status) {
       case "completed":
-        return "bg-brand-cyan text-brand-dark";
+        return "bg-brand-cyan text-midnight";
       case "in-progress":
-        return "bg-brand-purple text-white";
+        return "bg-azure text-white";
       case "pending":
         return "bg-white/10 text-brand-muted border-white/20";
       default:
@@ -216,15 +216,15 @@ export default function RadialOrbitalTimeline({
                   w-12 h-12 rounded-full flex items-center justify-center
                   ${
                     isExpanded
-                      ? "bg-brand-cyan text-brand-dark"
+                      ? "bg-brand-cyan text-midnight"
                       : isRelated
-                      ? "bg-brand-purple text-white"
+                      ? "bg-azure text-white"
                       : "bg-white/10 backdrop-blur-xl text-white"
                   }
                   border-2 
                   ${
                     isExpanded
-                      ? "border-white shadow-[0_0_20px_rgba(0,217,255,0.5)]"
+                      ? "border-white shadow-[0_0_20px_rgba(122,162,255,0.6)]"
                       : isRelated
                       ? "border-brand-cyan animate-pulse"
                       : "border-white/20"
@@ -242,7 +242,7 @@ export default function RadialOrbitalTimeline({
                   absolute top-16 left-1/2 -translate-x-1/2 whitespace-nowrap
                   text-[10px] font-bold tracking-[0.2em] uppercase
                   transition-all duration-300
-                  ${isExpanded ? "text-brand-cyan opacity-100" : "text-white/40"}
+                  ${isExpanded ? "text-brand-cyan opacity-100" : "text-white/60"}
                 `}
                 >
                   {item.date.split(' ').pop()}
@@ -290,7 +290,7 @@ export default function RadialOrbitalTimeline({
 
                       {item.relatedIds.length > 0 && (
                         <div className="mt-6 pt-4 border-t border-white/5">
-                          <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold text-white/30 mb-3">
+                          <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold text-white/60 mb-3">
                             Linked Milestones
                           </h4>
                           <div className="flex flex-wrap gap-2">

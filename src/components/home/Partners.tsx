@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/home/editorial";
 
 /**
- * "Our partners": the heading on the left, three bands of grey wordmarks on
+ * "Our partners": the heading on the left, three bands of dim wordmarks on
  * the right that drift sideways in alternating directions. Row one carries
  * the owner's four partner claims; the other two name the platforms the
  * services run on.
@@ -108,12 +108,12 @@ function Band({ marks, reverse }: { marks: Mark[]; reverse?: boolean }) {
           <li
             key={`${mark.name}-${i}`}
             aria-hidden={i >= marks.length ? "true" : undefined}
-            className="flex shrink-0 items-center gap-3 text-[#b6b4ae] transition-colors duration-300 hover:text-foreground"
+            className="flex shrink-0 items-center gap-3 text-white/60 transition-colors duration-300 hover:text-white"
           >
             <span className="flex h-6 w-6 items-center justify-center">{mark.glyph}</span>
             <span className="flex flex-col leading-none">
               <span className="whitespace-nowrap text-[22px] font-semibold tracking-tight">{mark.name}</span>
-              <span className="mt-1.5 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.1em] text-[#c9c7c1]">
+              <span className="mt-1.5 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.1em] text-white/55">
                 {mark.note}
               </span>
             </span>
@@ -131,7 +131,7 @@ export default function Partners() {
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-24">
         <div className="min-w-0">
           <Eyebrow className="mb-7">Our partners</Eyebrow>
-          <h2 className="text-[38px] leading-[1.04] sm:text-5xl md:text-[56px]">
+          <h2 className="display-lg">
             Partners and platforms we work with
           </h2>
         </div>

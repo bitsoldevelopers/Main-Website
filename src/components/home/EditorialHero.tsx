@@ -22,7 +22,7 @@ import { contactInfo } from "@/lib/navigation";
 export default function EditorialHero() {
   return (
     <section className="px-2 pt-2">
-      <div className="relative overflow-hidden rounded-[28px] border border-black/[0.05] bg-[radial-gradient(120%_80%_at_50%_30%,#fdfcfb_0%,#f9f8f6_55%,#f4f2ee_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] md:rounded-[32px]">
+      <div className="relative overflow-hidden rounded-[28px] border border-border bg-[radial-gradient(120%_80%_at_50%_30%,#fdfcfb_0%,#f9f8f6_55%,#f4f2ee_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] md:rounded-[32px]">
         {/* soft colour behind the title, breathing slowly */}
         <div
           aria-hidden="true"
@@ -50,7 +50,7 @@ export default function EditorialHero() {
             {/* Decorative "editor toolbar" chip, like the reference's. */}
             <div
               aria-hidden="true"
-              className="hero-rise mt-5 inline-flex h-10 select-none items-center rounded-[10px] border border-black/[0.06] bg-white px-2 text-[13px] text-foreground shadow-[0_8px_24px_-12px_rgba(20,20,20,0.25)] [--rise-delay:0.5s]"
+              className="hero-rise mt-5 inline-flex h-10 select-none items-center rounded-[10px] border border-border bg-card px-2 text-[13px] text-foreground shadow-[0_8px_24px_-12px_rgba(20,20,20,0.25)] [--rise-delay:0.5s]"
             >
               <span className="inline-flex items-center gap-1 whitespace-nowrap px-2 font-medium">
                 Growth plan

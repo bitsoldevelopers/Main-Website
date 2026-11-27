@@ -22,7 +22,7 @@ export default function ClosingCta() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link href="/contact">
-              <Button size="lg" className="bg-white text-foreground hover:bg-white/90">
+              <Button size="lg" className="bg-card text-foreground hover:bg-white/90">
                 Book a call
                 <ArrowRight className="h-4 w-4" />
               </Button>

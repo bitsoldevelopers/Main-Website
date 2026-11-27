@@ -1,5 +1,7 @@
-/* ─── Flat editorial navbar ──────────────────────────────────────────────── */
-/* Transparent over the hero frame; paper and a hairline once the page scrolls. */
+/* ─── Navbar ─────────────────────────────────────────────────────────────── */
+/* Transparent over the top of the page; midnight glass and a hairline once
+   the page scrolls. The whole public site is dark (globals.css, "Poster
+   theme"), so the bar has one tone: white ink, coral dot. */
 .nav-glass {
   background: transparent;
   border-bottom: 1px solid transparent;
@@ -7,51 +9,16 @@
 }
 
 .nav-glass--scrolled {
-  background: rgba(249, 248, 246, 0.9);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-bottom-color: var(--border);
+  background: rgba(1, 5, 17, 0.78);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-/* ─── Over the homepage's dark poster hero ───────────────────────────────── */
-/* Until the page scrolls the bar is transparent over a midnight frame, so the
-   three `.nav-tone` parts (logo, links, actions) switch to light ink by
-   re-pointing the tokens their utilities read. The mega menu panel is not a
-   `.nav-tone`, so it keeps its own paper colours. */
-.nav-glass--on-dark .nav-tone {
-  --foreground: #ffffff;
-  --brand-accent: var(--color-coral);
-  --color-slate-600: rgba(255, 255, 255, 0.8);
-  --color-slate-100: rgba(255, 255, 255, 0.12);
-}
-
-/* The mega menu panel is 90% white: over paper that reads as solid, over the
-   dark hero the headline ghosts through it. Solid white here. */
-.nav-glass--on-dark [role="menu"] > div {
-  background-color: #ffffff;
-}
-
-/* The mark's wordmark is dark ink, so it sits on a white disc here. */
-.nav-glass--on-dark .nav-logo-chip {
+/* The mark's wordmark is dark ink, so it sits on a white disc. */
+.nav-logo-chip {
   border-radius: 999px;
   background: #ffffff;
-}
-
-.nav-glass--on-dark .nav-tone button[aria-label="Change language"]:hover {
-  color: #ffffff;
-}
-
-/* Outline pill: coral is kept for the hero's own action. */
-.nav-glass--on-dark .nav-cta-button {
-  color: #ffffff;
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.nav-glass--on-dark .nav-cta-button:hover {
-  color: var(--color-midnight);
-  background: #ffffff;
-  border-color: #ffffff;
 }
 
 /* ─── Nav links: a dot under the current section, shown on hover too ─────── */
@@ -78,16 +45,19 @@
   transform: translateX(-50%) scale(1);
 }
 
-/* ─── Primary CTA: ink pill ──────────────────────────────────────────────── */
+/* ─── The bar's action: an outline pill ──────────────────────────────────── */
+/* Coral is kept for the page's own action, so this one only fills on hover. */
 .nav-cta-button {
-  color: #fff;
-  background: #141414;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  color: #ffffff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-cta-button:hover {
-  background: #2a2a2a;
-  transform: translateY(-1px);
+  color: var(--color-midnight);
+  background: #ffffff;
+  border-color: #ffffff;
 }
 
 /* ─── Mobile fullscreen navigation ───────────────────────────────────────── */
@@ -96,17 +66,24 @@
   inset: 0;
   z-index: 350;
   display: flex;
-  background: rgba(20, 20, 20, 0.4);
+  background: rgba(1, 5, 17, 0.6);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
+/* The sheet is a poster frame of its own: midnight, lit azure from the foot. */
 .mobile-menu-content {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
-  background-color: #f9f8f6;
+  background-color: var(--color-midnight);
+  background-image: radial-gradient(
+    ellipse 120% 55% at 50% 108%,
+    rgba(0, 70, 222, 0.75) 0%,
+    rgba(0, 70, 222, 0.24) 55%,
+    transparent 80%
+  );
 }
 
 .body-scroll-lock {

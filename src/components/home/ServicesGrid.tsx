@@ -12,7 +12,7 @@ import Sculpture, { SCULPTURES } from "@/components/home/Sculpture";
  * Services, as a pinned scroll: the stage stays fixed while the page scrolls
  * through the list. A dial on the left turns so the current number sits at
  * its rightmost point, the service blocks slide through the centre (the
- * next one waiting below, blurred), and a clay object on the right changes
+ * next one waiting below, blurred), and an azure object on the right changes
  * with each service. Below the laptop breakpoint it is a plain list.
  */
 
@@ -58,16 +58,16 @@ export default function ServicesGrid() {
               transform: `translateY(-50%) rotate(${-pos * ANGLE}deg)`,
             }}
           >
-            <div className="absolute inset-0 rounded-full border border-black/[0.09]" />
+            <div className="absolute inset-0 rounded-full border border-border" />
             {services.map((_, i) => {
               const d = Math.abs(i - pos);
               return (
                 <span
                   key={i}
-                  className="absolute left-1/2 top-1/2 font-heading text-[30px] leading-none transition-colors duration-300"
+                  className="absolute left-1/2 top-1/2 font-heading text-[34px] transition-colors duration-300"
                   style={{
                     transform: `translate(-50%,-50%) rotate(${i * ANGLE}deg) translateX(${RADIUS + 46}px)`,
-                    color: i === active ? "#141414" : "#a4a4a4",
+                    color: i === active ? "#ffffff" : "rgba(255,255,255,0.45)",
                     opacity: Math.max(0.25, 1 - d * 0.35),
                   }}
                 >
@@ -104,10 +104,10 @@ export default function ServicesGrid() {
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground xl:hidden">
                     {pad(i)}
                   </span>
-                  <h3 className="mt-3 text-[48px] leading-[1.02] xl:mt-0 xl:text-[56px]">
+                  <h3 className="font-heading mt-3 text-[72px] xl:mt-0 xl:text-[92px]">
                     <Link href={`/services/${service.slug}`} className="group inline-flex items-start gap-3">
                       <span>{service.title}</span>
-                      <ArrowUpRight className="mt-3 h-7 w-7 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+                      <ArrowUpRight className="mt-3 h-8 w-8 shrink-0 text-coral opacity-0 transition-opacity group-hover:opacity-100" />
                     </Link>
                   </h3>
                   <p className="mt-4 max-w-[440px] text-[17px] leading-relaxed text-muted-foreground">{service.desc}</p>
@@ -149,8 +149,8 @@ export default function ServicesGrid() {
           {services.map((service, i) => (
             <li key={service.slug} className="py-9">
               <Link href={`/services/${service.slug}`} className="group block">
-                <span className="font-heading text-2xl text-[#a4a4a4]">{pad(i)}</span>
-                <h3 className="mt-3 text-[34px] leading-[1.04]">{service.title}</h3>
+                <span className="font-heading text-3xl text-white/40">{pad(i)}</span>
+                <h3 className="font-heading mt-3 text-[46px]">{service.title}</h3>
                 <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{service.desc}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {service.features.slice(0, 3).map((feature) => (

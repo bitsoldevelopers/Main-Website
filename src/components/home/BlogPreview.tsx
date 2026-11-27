@@ -34,13 +34,13 @@ function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 }
 
-// Stand-in artwork for posts without a cover image: a soft duotone chosen
+// Stand-in artwork for posts without a cover image: a palette wash chosen
 // from the slug, so a post keeps the same one across renders.
 const WASHES = [
-  "linear-gradient(135deg,#e9d7ff 0%,#f7c9e5 50%,#ffe3c7 100%)",
-  "linear-gradient(135deg,#dfe8ff 0%,#eef1ec 55%,#f3e5d8 100%)",
-  "linear-gradient(135deg,#ffd9c2 0%,#f5b8c8 50%,#d8c6ff 100%)",
-  "linear-gradient(135deg,#d9f2ea 0%,#e8f0d2 55%,#fff0c9 100%)",
+  "linear-gradient(135deg,#0046de 0%,#061c66 60%,#010511 100%)",
+  "linear-gradient(135deg,#fe6192 0%,#5b2a8c 55%,#0a1230 100%)",
+  "linear-gradient(135deg,#7aa2ff 0%,#0046de 55%,#010511 100%)",
+  "linear-gradient(135deg,#0a1230 0%,#0046de 62%,#fe6192 135%)",
 ];
 
 function washFor(slug: string): string {
@@ -71,10 +71,10 @@ export default function BlogPreview({ posts: initialPosts }: { posts: Post[] }) 
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[560px]">
             <Eyebrow className="mb-7">Insights</Eyebrow>
-            <h2 className="text-[38px] leading-[1.04] sm:text-5xl md:text-[56px]">Ideas, insights &amp; perspectives</h2>
+            <h2 className="display-lg">Ideas, insights &amp; perspectives</h2>
           </div>
           <Link href="/blog" className="shrink-0 md:pb-2">
-            <Button variant="outline" className="border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(20,20,20,0.04)]">
+            <Button variant="outline">
               View all articles
             </Button>
           </Link>
@@ -89,16 +89,16 @@ export default function BlogPreview({ posts: initialPosts }: { posts: Post[] }) 
             return (
               <article
                 key={post.id}
-                className="group flex flex-col rounded-[28px] border border-black/[0.06] bg-white p-2 shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(20,20,20,0.3)]"
+                className="poster-card group flex flex-col rounded-[28px] p-2"
               >
                 <div className="flex flex-1 flex-col px-5 pb-7 pt-6">
                   <time
                     dateTime={new Date(post.createdAt).toISOString()}
-                    className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#a4a4a4]"
+                    className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/50"
                   >
                     {formatDate(post.createdAt)}
                   </time>
-                  <h3 className="mt-5 text-[28px] leading-[1.1] md:text-[30px]">
+                  <h3 className="mt-5 text-[22px] leading-[1.2] md:text-[24px]">
                     <Link href={`/blog/${post.slug}`} className="transition-colors group-hover:text-foreground/80">
                       {title}
                     </Link>

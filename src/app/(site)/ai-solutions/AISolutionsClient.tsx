@@ -106,7 +106,7 @@ export default function AISolutionsClient() {
           <p className="text-brand-muted max-w-2xl mx-auto mb-12 text-lg relative z-10">
             Schedule a consultation with our AI architects to explore how we can integrate intelligent systems into your infrastructure.
           </p>
-          <Button size="lg" className="bg-brand-cyan text-brand-dark hover:bg-brand-cyan/90 px-10 py-8 rounded-full text-xl font-bold relative z-10">
+          <Button size="lg" className="bg-brand-cyan text-midnight hover:bg-brand-cyan/90 px-10 py-8 rounded-full text-xl font-bold relative z-10">
             Book AI Strategy Session
           </Button>
         </motion.div>

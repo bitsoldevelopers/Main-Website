@@ -62,7 +62,7 @@ export default function PricingClient() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="text-xl text-black dark:text-brand-muted max-w-3xl mx-auto"
+          className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto"
         >
           Choose the package that fits your growth stage. All plans include onboarding, monthly reporting, and access to our AI toolkit.
         </motion.p>

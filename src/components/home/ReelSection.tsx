@@ -6,7 +6,7 @@ const REEL_PATH = "/videos/reel.mp4";
 const POSTER_PATH = "/videos/reel-poster.jpg";
 
 /**
- * "Watch our reel": a giant serif band sliding behind a centred video panel
+ * "Watch our reel": a giant band of capitals sliding behind a centred video panel
  * with a mirrored reflection beneath it. Drop the showreel at
  * public/videos/reel.mp4 (and optionally reel-poster.jpg) and it plays;
  * until then the panel shows the glass spheres and the band reads
@@ -25,7 +25,7 @@ export default function ReelSection() {
         aria-hidden="true"
         className="pointer-events-none absolute left-0 top-[18%] w-full select-none md:top-[14%]"
       >
-        <div className="animate-marquee flex w-max items-center whitespace-nowrap font-heading text-[72px] leading-none tracking-[-0.03em] text-[#d8d6d0] md:text-[128px]">
+        <div className="animate-marquee flex w-max items-center whitespace-nowrap font-heading text-[96px] text-white/[0.07] md:text-[176px]">
           {[...band, ...band].map((text, i) => (
             <span key={i} className="pr-8 md:pr-12">
               {text} <span className="px-2 md:px-4">·</span>

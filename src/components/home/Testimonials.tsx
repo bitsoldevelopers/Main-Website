@@ -14,9 +14,9 @@ function initials(name: string): string {
 }
 
 /**
- * "Client voices": a centred heading, then three dark cards fanned out
+ * "Client voices": a centred heading, then three azure-lit cards fanned out
  * (the outer two tilted), each with a round monogram where the reference
- * puts a portrait, the quote in the serif, a hairline and the name. Groups
+ * puts a portrait, the quote in the script face, a hairline and the name. Groups
  * of thin accent lines sit behind the cards at both edges.
  */
 export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
@@ -27,7 +27,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
       <div className="wrap">
         <div className="mx-auto max-w-[760px] text-center">
           <Eyebrow className="mb-7">Client voices</Eyebrow>
-          <h2 className="text-[38px] leading-[1.04] sm:text-5xl md:text-[56px]">
+          <h2 className="display-lg">
             Where ambitious businesses build what&apos;s next
           </h2>
         </div>
@@ -55,17 +55,17 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
               <figure
                 key={item.id}
                 className={cn(
-                  "flex flex-col items-center rounded-[28px] border-[6px] border-white bg-[radial-gradient(120%_100%_at_50%_0%,#3a3a3a_0%,#1b1b1b_55%,#0f0f0f_100%)] px-7 pb-10 pt-8 text-center text-white shadow-[0_40px_80px_-40px_rgba(20,20,20,0.5)]",
+                  "flex flex-col items-center rounded-[28px] border border-white/15 bg-[radial-gradient(120%_100%_at_50%_0%,#0b46de_0%,#071f6e_46%,#030a22_100%)] px-7 pb-10 pt-8 text-center text-white shadow-[0_40px_90px_-40px_rgba(0,70,222,0.85)]",
                   TILT[i]
                 )}
               >
                 <div
                   aria-hidden="true"
-                  className="flex h-36 w-36 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#6a6a6a_0%,#2e2e2e_60%,#1a1a1a_100%)] font-heading text-5xl text-white/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className="flex h-36 w-36 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#8fb2ff_0%,#1f5cf0_55%,#06206f_100%)] font-heading text-6xl text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)]"
                 >
                   {initials(item.title)}
                 </div>
-                <blockquote className="mt-8 font-heading text-[24px] leading-[1.2] text-white md:text-[26px]">
+                <blockquote className="type-script mt-8 text-[23px] leading-[1.25] tracking-[-0.01em] text-white md:text-[25px]">
                   “{item.description}”
                 </blockquote>
                 <span aria-hidden="true" className="mt-7 block h-px w-10 bg-white/15" />

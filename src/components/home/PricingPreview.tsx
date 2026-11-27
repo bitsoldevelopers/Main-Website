@@ -12,7 +12,7 @@ const BENEFIT_ICONS: LucideIcon[] = [Sparkles, Globe, LayoutGrid, Search, Messag
  * "Pricing": the three plans from lib/pricing as cards. Plan icon and name,
  * a line of copy, a dotted rule, five benefits with line icons, another
  * rule, then the price and a full-width "Inquire" button. The popular plan
- * is inverted. The full detail stays on /pricing.
+ * is the lit frame with the coral action. The full detail stays on /pricing.
  */
 export default function PricingPreview() {
   return (
@@ -20,7 +20,7 @@ export default function PricingPreview() {
       <div className="wrap">
         <div className="max-w-[560px]">
           <Eyebrow className="mb-7">Pricing</Eyebrow>
-          <h2 className="text-[38px] leading-[1.04] sm:text-5xl md:text-[56px]">Choose a plan that fits your stage</h2>
+          <h2 className="display-lg">Choose a plan that fits your stage</h2>
         </div>
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3">
@@ -34,8 +34,8 @@ export default function PricingPreview() {
                 className={cn(
                   "relative flex flex-col overflow-hidden rounded-[28px] p-8 md:p-10",
                   featured
-                    ? "bg-[#141414] text-white shadow-[0_40px_80px_-40px_rgba(20,20,20,0.6)]"
-                    : "border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(20,20,20,0.04)]"
+                    ? "poster-panel [--glow-x:50%] [--glow-y:0%]"
+                    : "poster-card"
                 )}
               >
                 {featured && (
@@ -47,10 +47,10 @@ export default function PricingPreview() {
 
                 <div className="flex items-center gap-4">
                   <PlanIcon
-                    className={cn("h-9 w-9", featured ? "text-[var(--brand-accent)]" : "text-foreground")}
+                    className={cn("h-9 w-9", featured ? "text-coral" : "text-azure-soft")}
                     strokeWidth={1.6}
                   />
-                  <h3 className="text-[26px] leading-none">{plan.name} plan</h3>
+                  <h3 className="font-heading text-[42px]">{plan.name} plan</h3>
                 </div>
                 <p className={cn("mt-5 text-[15px] leading-relaxed", featured ? "text-white/65" : "text-muted-foreground")}>
                   {plan.desc}
@@ -77,7 +77,7 @@ export default function PricingPreview() {
 
                 <div className="mt-auto">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-heading text-[36px] leading-none">{plan.price}</span>
+                    <span className="font-heading text-[60px]">{plan.price}</span>
                     {plan.period && (
                       <span className={cn("text-[15px]", featured ? "text-white/60" : "text-muted-foreground")}>
                         {plan.period.replace("/", "/ ")}
@@ -85,12 +85,7 @@ export default function PricingPreview() {
                     )}
                   </div>
                   <Link href={`/contact?plan=${slug}`} className="mt-6 block">
-                    <Button
-                      className={cn(
-                        "h-12 w-full text-[15px]",
-                        featured && "bg-white text-foreground hover:bg-white/90 shadow-[0_0_30px_rgba(255,255,255,0.18)]"
-                      )}
-                    >
+                    <Button variant={featured ? "default" : "outline"} className="h-12 w-full">
                       Inquire for {plan.name} plan
                     </Button>
                   </Link>

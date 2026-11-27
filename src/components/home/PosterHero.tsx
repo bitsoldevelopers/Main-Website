@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fraunces, League_Gothic } from "next/font/google";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import HeroClock from "@/components/home/HeroClock";
 import HeroLayer from "@/components/home/HeroLayer";
@@ -9,27 +8,6 @@ import { InGlyph, MetaGlyph, NoteGlyph, TriangleGlyph } from "@/components/home/
 import { contactInfo } from "@/lib/navigation";
 import portrait from "@/assets/home/hero-portrait.webp";
 import "./poster-hero.css";
-
-// Both faces are declared here rather than in the root layout, so they are
-// only preloaded on the homepage. League Gothic's width axis lets the big
-// words be set narrower than its default cut; Fraunces italic is a second
-// instance of the site's heading family (the layout loads the upright only).
-const posterDisplay = League_Gothic({
-  variable: "--font-poster",
-  subsets: ["latin"],
-  weight: "variable",
-  axes: ["wdth"],
-  display: "swap",
-});
-
-const posterScript = Fraunces({
-  variable: "--font-poster-script",
-  subsets: ["latin"],
-  style: "italic",
-  weight: "variable",
-  axes: ["opsz", "SOFT", "WONK"],
-  display: "swap",
-});
 
 const services = [
   { label: "SEO & local search", href: "/services/seo-optimization" },
@@ -57,12 +35,12 @@ const platforms = [
  * The layering and the breakpoints are documented in poster-hero.css. The
  * entrance is the CSS sequence from globals.css ("Hero entrance"); the only
  * JavaScript is `HeroLayer`, which leans the portrait away from the cursor
- * and parallaxes it as the page scrolls on. The navbar reads light over this
- * frame until the page scrolls (see `onDark` in Navbar.tsx).
+ * and parallaxes it as the page scrolls on. The two faces (League Gothic,
+ * Fraunces italic) are loaded by app/(site)/layout.tsx for the whole site.
  */
 export default function PosterHero() {
   return (
-    <section className={`${posterDisplay.variable} ${posterScript.variable} px-2 pt-2`}>
+    <section className="px-2 pt-2">
       <div className="poster-hero rounded-[28px] md:rounded-[32px]">
         <div aria-hidden="true" className="poster-grain" />
 

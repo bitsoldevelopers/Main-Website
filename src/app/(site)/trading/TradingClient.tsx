@@ -39,7 +39,7 @@ const tradingServices = [
 
 export default function TradingClient() {
   return (
-    <div className="pt-32 pb-24 bg-white dark:bg-[#141414]">
+    <div className="pt-32 pb-24">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-32">
           <div>
@@ -66,7 +66,7 @@ export default function TradingClient() {
             >
               We bridge the gap between financial markets and advanced technology. Our trading solutions are built for speed, accuracy, and maximum ROI.
             </motion.p>
-            <Button size="lg" className="bg-brand-cyan text-brand-dark hover:bg-brand-cyan/90 rounded-full px-10 py-7 font-bold text-lg">
+            <Button size="lg" className="bg-brand-cyan text-midnight hover:bg-brand-cyan/90 rounded-full px-10 py-7 font-bold text-lg">
               View Trading Performance
             </Button>
           </div>

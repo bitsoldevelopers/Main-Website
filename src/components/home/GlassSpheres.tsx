@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * A dark panel with three glass spheres and one lit from inside: the
+ * An azure-lit panel with three glass spheres and one lit from inside: the
  * reference's closing visual, drawn with gradients so it ships without a
  * video file. Used by the footer and as the reel's stand-in.
  */
@@ -19,14 +19,14 @@ export default function GlassSpheres({ className, label }: { className?: string;
   return (
     <div
       className={cn(
-        "relative h-full w-full overflow-hidden bg-[radial-gradient(120%_90%_at_60%_40%,#262626_0%,#121212_55%,#0a0a0a_100%)]",
+        "relative h-full w-full overflow-hidden bg-[radial-gradient(120%_90%_at_60%_40%,#0b46de_0%,#061c66_52%,#010511_100%)]",
         className
       )}
       aria-hidden="true"
     >
       {/* faint drifting shapes behind the glass */}
-      <div className="absolute -left-[10%] top-[10%] h-[60%] w-[50%] rounded-full bg-white/[0.04] blur-3xl" />
-      <div className="absolute -right-[10%] bottom-[-20%] h-[70%] w-[50%] rounded-full bg-white/[0.05] blur-3xl" />
+      <div className="absolute -left-[10%] top-[10%] h-[60%] w-[50%] rounded-full bg-azure-soft/[0.14] blur-3xl" />
+      <div className="absolute -right-[10%] bottom-[-20%] h-[70%] w-[50%] rounded-full bg-azure-soft/[0.12] blur-3xl" />
 
       {spheres.map((s, i) => (
         <div

@@ -40,7 +40,7 @@ const SearchComponent = () => {
         <div id="main" className="relative group">
           <input placeholder="Search..." type="text" name="text" className="bg-[#141414] border-none w-[301px] h-[56px] rounded-lg text-white px-[59px] text-lg focus:outline-none placeholder-gray-400" />
           <div id="input-mask" className="pointer-events-none w-[100px] h-[20px] absolute bg-gradient-to-r from-transparent to-black top-[18px] left-[70px] group-focus-within:hidden"></div>
-          <div id="pink-mask" className="pointer-events-none w-[30px] h-[20px] absolute bg-[#0066ff] top-[10px] left-[5px] blur-2xl opacity-80 transition-all duration-2000 group-hover:opacity-0"></div>
+          <div id="pink-mask" className="pointer-events-none w-[30px] h-[20px] absolute bg-brand-cyan top-[10px] left-[5px] blur-2xl opacity-80 transition-all duration-2000 group-hover:opacity-0"></div>
           <div className="absolute h-[42px] w-[40px] overflow-hidden top-[7px] right-[7px] rounded-lg
                           before:absolute before:content-[''] before:w-[600px] before:h-[600px] before:bg-no-repeat before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:rotate-90
                           before:bg-[conic-gradient(rgba(0,0,0,0),#3d3d3d,rgba(0,0,0,0)_50%,rgba(0,0,0,0)_50%,#3d3d3d,rgba(0,0,0,0)_100%)]

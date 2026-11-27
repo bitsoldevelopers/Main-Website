@@ -31,7 +31,7 @@ const FooterThemeToggle = () => {
 
         <button
           onClick={() => setTheme("dark")}
-          className="bg-slate-200 dark:bg-black ml-3 rounded-full p-2 text-black dark:text-white hover:scale-110 transition-transform"
+          className="bg-slate-200 dark:bg-black ml-3 rounded-full p-2 text-slate-700 dark:text-white hover:scale-110 transition-transform"
         >
           <DIcons.Moon className="h-5 w-5" strokeWidth={1} />
           <span className="sr-only">Dark Mode</span>

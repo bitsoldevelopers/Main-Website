@@ -228,7 +228,7 @@ export function ChatPanel({ variant = "widget" }: { variant?: "widget" | "page" 
   const compact = variant === "widget";
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white text-slate-900">
+    <div className="flex h-full min-h-0 flex-col bg-card text-slate-900">
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-3 py-2 sm:px-4">
         <span className="inline-flex items-center gap-2 text-[12px] text-slate-500">
@@ -262,7 +262,7 @@ export function ChatPanel({ variant = "widget" }: { variant?: "widget" | "page" 
         {isEmpty ? (
           <div className="flex min-h-full flex-col justify-center gap-6 py-2">
             <div className={cn("text-center", !compact && "mx-auto max-w-xl")}>
-              <span className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-brand-accent text-white shadow-lg shadow-blue-500/20">
+              <span className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-azure text-white shadow-lg shadow-blue-500/20">
                 <Bot className="h-6 w-6" />
               </span>
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">BITSOL Marketing · AI assistant</p>
@@ -277,9 +277,9 @@ export function ChatPanel({ variant = "widget" }: { variant?: "widget" | "page" 
                     key={topic.title}
                     type="button"
                     onClick={() => void send(topic.prompt)}
-                    className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-left transition hover:-translate-y-0.5 hover:border-brand-accent hover:bg-white"
+                    className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-left transition hover:-translate-y-0.5 hover:border-brand-accent hover:bg-white/[0.06]"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-brand-accent ring-1 ring-inset ring-slate-200 transition group-hover:bg-brand-accent group-hover:text-white">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-card text-brand-accent ring-1 ring-inset ring-slate-200 transition group-hover:bg-brand-accent group-hover:text-midnight">
                       <topic.icon className="h-4 w-4" />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col">
@@ -320,7 +320,7 @@ export function ChatPanel({ variant = "widget" }: { variant?: "widget" | "page" 
                   disabled={streaming}
                   onClick={() => void send(chip)}
                   className={cn(
-                    "shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-brand-accent hover:text-brand-accent disabled:opacity-50",
+                    "shrink-0 rounded-full border border-slate-200 bg-card px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-brand-accent hover:text-brand-accent disabled:opacity-50",
                     isUrduScript(chip) && "urdu"
                   )}
                 >
@@ -400,7 +400,7 @@ function Composer({
   }
 
   return (
-    <div className="flex items-end gap-1 rounded-2xl border border-slate-300 bg-white p-1.5 transition focus-within:border-brand-accent focus-within:shadow-[0_0_0_4px_rgba(0,102,255,0.1)]">
+    <div className="flex items-end gap-1 rounded-2xl border border-slate-300 bg-card p-1.5 transition focus-within:border-brand-accent focus-within:shadow-[0_0_0_4px_rgba(254,97,146,0.14)]">
       <textarea
         ref={textareaRef}
         value={value}
@@ -431,7 +431,7 @@ function Composer({
         {listening ? <MicOff className="h-4.5 w-4.5" /> : <Mic className="h-4.5 w-4.5" />}
       </button>
       {streaming ? (
-        <button type="button" onClick={onStop} aria-label="Stop generating" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-900 text-white">
+        <button type="button" onClick={onStop} aria-label="Stop generating" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-midnight">
           <Square className="h-4 w-4" />
         </button>
       ) : (
@@ -440,7 +440,7 @@ function Composer({
           onClick={submit}
           disabled={disabled || !value.trim()}
           aria-label="Send message"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-accent text-white transition hover:brightness-110 disabled:opacity-40"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-coral text-midnight transition hover:brightness-110 disabled:opacity-40"
         >
           <Send className="h-4 w-4" />
         </button>
@@ -468,7 +468,7 @@ function Avatar({ role }: { role: "user" | "assistant" }) {
       <User2 className="h-3.5 w-3.5" />
     </span>
   ) : (
-    <span className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-accent text-white" aria-hidden>
+    <span className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-azure text-white" aria-hidden>
       <Bot className="h-4 w-4" />
     </span>
   );
@@ -496,7 +496,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
         <div
           className={cn(
             "rounded-2xl px-3.5 py-2.5 text-[14px] leading-relaxed",
-            isUser ? "rounded-tr-md bg-brand-accent text-white" : "rounded-tl-md border border-slate-200 bg-slate-50 text-slate-900"
+            isUser ? "rounded-tr-md bg-azure text-white" : "rounded-tl-md border border-slate-200 bg-slate-50 text-slate-900"
           )}
         >
           <div className={cn(rtl && "urdu")}>{renderContent(message.content, isUser)}</div>

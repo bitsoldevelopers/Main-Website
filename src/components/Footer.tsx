@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DIcons } from "@/components/ui/dicons";
 import { Eyebrow } from "@/components/home/editorial";
@@ -29,44 +30,45 @@ const links = [
 ];
 
 /**
- * The closing frame on every public page: a dark rounded panel with the
- * call to action and the glass spheres, a row of social links along its
- * foot, the wordmark set huge in a grey gradient, and a slim bottom bar
- * with the copyright and the site's links.
+ * The closing frame on every public page: a lit poster panel with the call
+ * to action and the glass spheres, a row of social links along its foot, the
+ * wordmark set huge in the capitals, and a slim bottom bar with the copyright
+ * and the site's links.
  */
 export default function Footer() {
   return (
     <footer className="pt-16 md:pt-24">
       <div className="wrap">
-        <div className="relative overflow-hidden rounded-[28px] bg-[#0f0f0f] px-7 pb-8 pt-12 text-white md:px-16 md:pb-9 md:pt-16">
+        <div className="poster-panel rounded-[28px] px-7 pb-8 pt-12 [--glow-x:82%] [--glow-y:38%] md:rounded-[32px] md:px-16 md:pb-9 md:pt-16">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <div>
-              <Eyebrow tone="dark">Goal → Growth</Eyebrow>
-              <h2 className="mt-7 max-w-[560px] text-[40px] leading-[1.02] text-white sm:text-[52px] md:text-[64px]">
-                Got a growth goal you want to bring to life?
+              <Eyebrow>Goal → Growth</Eyebrow>
+              <h2 className="display-lg mt-7 max-w-[620px] text-white">
+                Got a growth goal <em>you want to bring to life?</em>
               </h2>
               <Link href="/contact" className="mt-9 inline-block">
-                <Button className="bg-white text-foreground shadow-[0_0_40px_rgba(255,255,255,0.18)] hover:bg-white/90">
-                  Book a call
+                <Button size="lg">
+                  Book a free strategy call
+                  <ArrowRight className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
                 </Button>
               </Link>
             </div>
-            <div className="relative h-[260px] overflow-hidden rounded-[20px] md:h-[340px]">
+            <div className="relative h-[260px] overflow-hidden rounded-[20px] ring-1 ring-white/10 md:h-[340px]">
               <GlassSpheres />
             </div>
           </div>
 
-          <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-7 font-mono text-[11px] uppercase tracking-[0.08em] sm:grid-cols-3 md:flex md:justify-between">
+          <ul className="type-caps mt-14 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-7 text-[11px] sm:grid-cols-3 md:flex md:justify-between">
             {socials.map(({ label, href, icon: Icon, external }) => (
               <li key={label}>
                 <a
                   href={href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center gap-2 text-white/65 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2 text-white/75 transition-colors hover:text-white"
                 >
-                  {/* The brand icons carry their own colours; flattened to the footer's grey. */}
-                  <Icon className="h-3.5 w-3.5 [filter:grayscale(1)_brightness(1.9)]" />
+                  {/* The brand icons carry their own colours; flattened to the footer's white. */}
+                  <Icon className="h-3.5 w-3.5 [filter:grayscale(1)_brightness(1.5)]" />
                   {label}
                 </a>
               </li>
@@ -75,8 +77,8 @@ export default function Footer() {
         </div>
 
         {/* wordmark */}
-        <div aria-hidden="true" className="select-none overflow-hidden pt-6 md:pt-8">
-          <div className="bg-gradient-to-r from-[#edebe6] via-[#d9d6cf] to-[#a6a49e] bg-clip-text text-center font-heading text-[30vw] leading-[0.82] tracking-[-0.05em] text-transparent md:text-[clamp(160px,22vw,330px)]">
+        <div aria-hidden="true" className="select-none overflow-hidden pt-8 md:pt-10">
+          <div className="bg-gradient-to-b from-azure-soft/70 via-azure/55 to-midnight bg-clip-text text-center font-heading text-[38vw] leading-[0.82] text-transparent md:text-[clamp(220px,31vw,460px)]">
             bitsol
           </div>
         </div>

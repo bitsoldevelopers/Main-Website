@@ -32,7 +32,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl text-black dark:text-brand-muted leading-relaxed"
+            className="text-xl text-slate-700 dark:text-brand-muted leading-relaxed"
           >
             BITSOL Marketing is more than an agency. We are a collective of architects, engineers, and visionaries dedicated to building the digital ecosystems of tomorrow.
           </motion.p>
@@ -48,10 +48,10 @@ export default function AboutPage() {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl font-bold mb-8 text-slate-900 dark:text-white">Our Mission</h2>
-            <p className="text-black dark:text-brand-muted text-lg leading-relaxed mb-6">
+            <p className="text-slate-700 dark:text-brand-muted text-lg leading-relaxed mb-6">
               Founded in 2020, BITSOL began with a single vision: to bridge the gap between complex AI technology and real-world business growth. 
             </p>
-            <p className="text-black dark:text-brand-muted text-lg leading-relaxed">
+            <p className="text-slate-700 dark:text-brand-muted text-lg leading-relaxed">
               Today, we serve global enterprises, helping them navigate the digital landscape with custom-built neural networks, automated marketing engines, and high-performance trading technologies.
             </p>
           </motion.div>
@@ -230,7 +230,7 @@ export default function AboutPage() {
            <p className="text-brand-muted text-xl max-w-2xl mx-auto mb-10">
              Our team of experts is ready to architect your next digital leap.
            </p>
-           <Button size="lg" className="bg-brand-cyan text-brand-dark hover:bg-brand-cyan/90 rounded-full px-12 py-8 text-xl font-bold">
+           <Button size="lg" className="bg-brand-cyan text-midnight hover:bg-brand-cyan/90 rounded-full px-12 py-8 text-xl font-bold">
               Connect With Us
            </Button>
         </div>

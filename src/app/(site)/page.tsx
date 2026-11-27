@@ -150,7 +150,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="max-w-[640px]">
             <Eyebrow className="mb-7">Why BITSOL</Eyebrow>
-            <h2 className="text-[38px] leading-[1.04] sm:text-5xl md:text-[56px]">
+            <h2 className="display-lg">
               Pakistan&apos;s result-driven digital marketing agency
             </h2>
             <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">
@@ -165,13 +165,13 @@ export default async function Home() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex items-start justify-between gap-6 rounded-[28px] border border-black/[0.06] bg-white p-8 shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(20,20,20,0.3)] md:p-10"
+                className="poster-card group flex items-start justify-between gap-6 rounded-[28px] p-8 md:p-10"
               >
                 <div>
-                  <h3 className="text-[26px] leading-tight md:text-[30px]">{item.title}</h3>
+                  <h3 className="text-[22px] leading-tight md:text-[24px]">{item.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{item.body}</p>
                 </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/[0.08] text-foreground transition-colors duration-300 group-hover:bg-foreground group-hover:text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-foreground transition-colors duration-300 group-hover:border-coral group-hover:bg-coral group-hover:text-midnight">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </Link>
@@ -179,7 +179,7 @@ export default async function Home() {
           </div>
 
           <div className="mt-12 flex flex-col items-start gap-4 md:flex-row md:items-center">
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+            <p className="type-caps text-[11px] text-muted-foreground">
               Serving businesses across Pakistan
             </p>
             <div className="flex flex-wrap gap-2">
@@ -187,7 +187,7 @@ export default async function Home() {
                 <Link
                   key={city}
                   href={href}
-                  className="rounded-full border border-black/[0.06] bg-white px-4 py-2 text-[13px] font-medium text-foreground shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-colors hover:border-foreground"
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-foreground transition-colors hover:border-coral hover:text-coral"
                 >
                   Digital Marketing Agency {city}
                 </Link>
@@ -202,20 +202,20 @@ export default async function Home() {
         <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-24">
           <div>
             <Eyebrow className="mb-7">FAQ</Eyebrow>
-            <h2 className="text-[38px] leading-[1.04] sm:text-5xl md:text-[56px]">Questions? We are here to help</h2>
+            <h2 className="display-lg">Questions? We are here to help</h2>
           </div>
           <div className="divide-y divide-border border-y border-border">
             {homepageFAQ.map((item, i) => (
               <details key={i} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center gap-6 [&::-webkit-details-marker]:hidden">
-                  <span className="w-6 shrink-0 font-heading text-[30px] leading-none text-[#c9c7c1]">{i + 1}</span>
-                  {/* A span, not a heading: the site-wide serif rule on h3 would override font-sans. */}
+                  <span className="w-6 shrink-0 font-heading text-[34px] text-white/30">{i + 1}</span>
+                  {/* A span, not a heading: the question is a list row, not a section title. */}
                   <span className="flex-1 text-[16px] font-medium leading-snug text-foreground md:text-[17px]">
                     {item.question}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/[0.08] bg-white text-muted-foreground transition-transform duration-300 group-open:rotate-180"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
                   >
                     <ChevronDown className="h-4 w-4" />
                   </span>

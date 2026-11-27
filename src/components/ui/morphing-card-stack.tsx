@@ -115,7 +115,7 @@ export function MorphingCardStack({
               className={cn(
                 "rounded-full px-4 py-2 transition-all text-xs font-bold uppercase tracking-widest",
                 layout === mode
-                  ? "bg-brand-cyan text-brand-dark"
+                  ? "bg-brand-cyan text-midnight"
                   : "text-slate-500 dark:text-brand-muted hover:text-brand-cyan hover:bg-brand-cyan/10",
               )}
               aria-label={`Switch to ${mode} layout`}
@@ -167,7 +167,7 @@ export function MorphingCardStack({
                     onCardClick?.(card)
                   }}
                   className={cn(
-                    "cursor-pointer rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-8 backdrop-blur-xl shadow-2xl transition-all duration-300",
+                    "cursor-pointer rounded-3xl border border-slate-200 dark:border-white/10 bg-card dark:bg-white/5 p-8 backdrop-blur-xl shadow-2xl transition-all duration-300",
                     "hover:border-brand-cyan/50",
                     layout === "stack" && "absolute w-full h-full",
                     layout === "stack" && isTopCard && "cursor-grab active:cursor-grabbing shadow-brand-cyan/10",

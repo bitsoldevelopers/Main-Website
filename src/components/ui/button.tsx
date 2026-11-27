@@ -4,23 +4,25 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
-      // Editorial pills: ink on paper, no gradients or glows. `brand` and
-      // `brand-purple` keep their names because pages across the site use them.
+      // Poster pills, set in the hero's small capitals (globals.css,
+      // `[data-slot="button"]`). `default` and `brand` are the coral action,
+      // `outline` the quiet one that fills white on hover, `brand-purple` the
+      // azure fill. The older variant names stay because pages use them.
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-[#2a2a2a]",
+        default: "bg-primary text-primary-foreground hover:bg-white hover:text-midnight",
         outline:
-          "border-foreground/15 bg-transparent text-foreground hover:border-foreground/40 hover:bg-foreground/5 aria-expanded:bg-foreground/5",
+          "border-white/30 bg-transparent text-foreground hover:border-white hover:bg-white hover:text-midnight aria-expanded:bg-foreground/5",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-accent aria-expanded:bg-accent",
         ghost: "hover:bg-foreground/5 hover:text-foreground aria-expanded:bg-foreground/5",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20",
         link: "text-primary underline-offset-4 hover:underline",
-        brand: "bg-[#141414] text-white hover:bg-[#2a2a2a]",
-        "brand-purple": "bg-[#0066ff] text-white hover:bg-[#0052cc]",
+        brand: "bg-primary text-primary-foreground hover:bg-white hover:text-midnight",
+        "brand-purple": "bg-azure text-white hover:bg-white hover:text-midnight",
       },
       size: {
         default:

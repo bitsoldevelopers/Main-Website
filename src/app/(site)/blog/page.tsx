@@ -143,7 +143,7 @@ export default async function BlogPage({
         <h1 className="text-6xl md:text-8xl font-bold mb-8 text-slate-900 dark:text-white">
           AI Marketing <span className="text-gradient">Insights</span>
         </h1>
-        <p className="text-xl text-black dark:text-brand-muted max-w-3xl mx-auto">
+        <p className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto">
           Expert guides on AI-powered SEO, digital marketing strategy, automation, and
           business growth — straight from the BITSOL MARKETING team.
         </p>
@@ -203,7 +203,7 @@ export default async function BlogPage({
                         </span>
                       </div>
 
-                      <h2 className="text-xl font-bold mb-4 text-slate-900 dark:text-white group-hover:text-brand-cyan transition-colors leading-snug">
+                      <h2 className="text-[30px] mb-4 text-foreground transition-colors group-hover:text-coral">
                         {post.title}
                       </h2>
 
@@ -223,13 +223,10 @@ export default async function BlogPage({
 
                       <Link
                         href={`/blog/${post.slug}`}
-                        className={cn(
-                          buttonVariants({ variant: "brand" }),
-                          "w-full rounded-full py-5 font-bold group/btn mt-6"
-                        )}
+                        className="type-caps group/btn mt-6 inline-flex items-center gap-2 text-[11px] text-foreground transition-colors hover:text-coral"
                       >
-                        Read Article{" "}
-                        <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                        Read article
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                       </Link>
                     </div>
                   </div>
@@ -251,7 +248,7 @@ export default async function BlogPage({
                 rel="prev"
                 className={cn(
                   buttonVariants({ variant: "outline" }),
-                  "rounded-full px-6"
+                  "type-caps px-6 text-[11px]"
                 )}
               >
                 Previous
@@ -269,7 +266,7 @@ export default async function BlogPage({
                 rel="next"
                 className={cn(
                   buttonVariants({ variant: "brand" }),
-                  "rounded-full px-6"
+                  "type-caps px-6 text-[11px]"
                 )}
               >
                 Next

@@ -39,11 +39,11 @@ export function MegaMenu({ columns, hub, onNavigate }: MegaMenuProps) {
       className="absolute left-1/2 top-full z-40 mt-3 w-[92vw] max-w-5xl -translate-x-1/2"
       role="menu"
     >
-      <div className="rounded-[22px] border border-white/15 bg-white/90 p-8 shadow-[0_25px_70px_rgba(0,0,0,0.15)] backdrop-blur-2xl dark:bg-[#141414]/90 dark:border-white/10">
+      <div className="rounded-[22px] border border-white/12 bg-popover p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {columns.map((column) => (
           <div key={column.heading}>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#0066ff] dark:text-brand-cyan">
+            <h3 className="type-caps mb-4 text-[11px] text-coral">
               {column.heading}
             </h3>
             <ul className="flex flex-col gap-1">
@@ -53,16 +53,16 @@ export function MegaMenu({ columns, hub, onNavigate }: MegaMenuProps) {
                     href={item.href}
                     onClick={onNavigate}
                     role="menuitem"
-                    className="group/item relative flex items-start gap-3 rounded-xl border border-transparent p-2.5 transition-all duration-200 hover:border-[#0066ff]/20 hover:bg-gradient-to-r hover:from-[#0066ff]/[0.07] hover:to-[#0066ff]/[0.07] dark:hover:border-white/10"
+                    className="group/item relative flex items-start gap-3 rounded-xl border border-transparent p-2.5 transition-all duration-200 hover:border-white/15 hover:bg-white/[0.05]"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0066ff] transition-all duration-200 group-hover/item:scale-110 group-hover/item:bg-[#0066ff] group-hover/item:text-white dark:bg-white/5 dark:text-brand-cyan">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-azure-soft transition-all duration-200 group-hover/item:scale-110 group-hover/item:bg-coral group-hover/item:text-midnight">
                       <item.icon className="h-4.5 w-4.5" strokeWidth={1.75} />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-slate-900 dark:text-white">
+                      <span className="block text-sm font-semibold text-foreground">
                         {item.title}
                       </span>
-                      <span className="block truncate text-xs text-slate-500 dark:text-brand-muted">
+                      <span className="block truncate text-xs text-muted-foreground">
                         {item.description}
                       </span>
                     </span>
@@ -75,11 +75,11 @@ export function MegaMenu({ columns, hub, onNavigate }: MegaMenuProps) {
       </div>
 
       {hub && (
-        <div className="mt-6 border-t border-slate-200/80 pt-4 dark:border-white/10">
+        <div className="mt-6 border-t border-white/12 pt-4">
           <Link
             href={hub.href}
             onClick={onNavigate}
-            className="group/hub inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066ff] dark:text-brand-cyan"
+            className="type-caps group/hub inline-flex items-center gap-1.5 text-[11px] text-coral"
           >
             View all {hub.name}
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/hub:translate-x-0.5" />

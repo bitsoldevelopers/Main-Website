@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Grey "clay" objects for the services showcase, one shape per service,
+ * Azure "clay" objects for the services showcase, one shape per service,
  * drawn with gradients and shadows at a fixed 520px box. They stand in for
  * the rendered 3D illustrations the reference uses.
  */
@@ -13,10 +13,10 @@ export type SculptureKind = (typeof SCULPTURES)[number];
 const SIZE = 520;
 
 const clay =
-  "absolute bg-[linear-gradient(145deg,#f8f7f4_0%,#e3e1db_52%,#cfcdc6_100%)] shadow-[inset_-16px_-20px_36px_rgba(20,20,20,0.10),inset_12px_14px_28px_rgba(255,255,255,0.9),30px_44px_80px_-28px_rgba(20,20,20,0.34)]";
+  "absolute bg-[linear-gradient(145deg,#8fb2ff_0%,#1f5cf0_46%,#0a2f9c_100%)] shadow-[inset_-16px_-20px_36px_rgba(1,5,17,0.45),inset_12px_14px_28px_rgba(200,220,255,0.5),30px_44px_80px_-28px_rgba(0,40,150,0.85)]";
 
 const sphere =
-  "absolute rounded-full bg-[radial-gradient(circle_at_34%_30%,#fbfaf8_0%,#e6e4de_42%,#c6c4bd_100%)] shadow-[30px_44px_80px_-28px_rgba(20,20,20,0.34),inset_-10px_-14px_30px_rgba(20,20,20,0.08)]";
+  "absolute rounded-full bg-[radial-gradient(circle_at_34%_30%,#b7ceff_0%,#2a63f2_42%,#08298a_100%)] shadow-[30px_44px_80px_-28px_rgba(0,40,150,0.85),inset_-10px_-14px_30px_rgba(1,5,17,0.35)]";
 
 function Pinwheel() {
   return (
@@ -67,7 +67,7 @@ function Torus() {
     <>
       <div className={cn(clay, "rounded-full")} style={{ left: "13%", top: "13%", width: SIZE * 0.74, height: SIZE * 0.74 }} />
       <div
-        className="absolute rounded-full bg-[#f9f8f6] shadow-[inset_14px_18px_30px_rgba(20,20,20,0.16),inset_-8px_-10px_20px_rgba(255,255,255,0.8)]"
+        className="absolute rounded-full bg-midnight shadow-[inset_14px_18px_30px_rgba(1,5,17,0.9),inset_-8px_-10px_20px_rgba(126,166,255,0.35)]"
         style={{ left: "33%", top: "33%", width: SIZE * 0.34, height: SIZE * 0.34 }}
       />
     </>
@@ -129,7 +129,7 @@ function Cone() {
 function Knot() {
   const ring = (style: CSSProperties, z: number) => (
     <div
-      className="absolute rounded-full border-[52px] border-[#e4e2dc] shadow-[30px_44px_80px_-28px_rgba(20,20,20,0.34),inset_10px_12px_24px_rgba(255,255,255,0.9),inset_-14px_-16px_30px_rgba(20,20,20,0.10)]"
+      className="absolute rounded-full border-[52px] border-[#2a63f2] shadow-[30px_44px_80px_-28px_rgba(0,40,150,0.85),inset_10px_12px_24px_rgba(200,220,255,0.5),inset_-14px_-16px_30px_rgba(1,5,17,0.45)]"
       style={{ ...style, zIndex: z }}
     />
   );
