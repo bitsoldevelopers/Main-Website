@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Sparkles, Globe, LayoutGrid, Search, MessageCircle, BarChart3, Mail, Bot, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Eyebrow } from "@/components/home/editorial";
 import { plans } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +18,6 @@ export default function PricingPreview() {
     <section className="py-24 md:py-32">
       <div className="wrap">
         <div className="max-w-[560px]">
-          <Eyebrow className="mb-7">Pricing</Eyebrow>
           <h2 className="display-lg">Choose a plan that fits your stage</h2>
         </div>
 

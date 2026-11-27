@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Eyebrow } from "@/components/home/editorial";
 
 /**
  * "Our partners": the heading on the left, three bands of dim wordmarks on
@@ -130,7 +129,6 @@ export default function Partners() {
       {/* minmax(0, …) tracks: the marquee's max-content width must not size the grid. */}
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-24">
         <div className="min-w-0">
-          <Eyebrow className="mb-7">Our partners</Eyebrow>
           <h2 className="display-lg">
             Partners and platforms we work with
           </h2>

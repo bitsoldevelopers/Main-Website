@@ -3,29 +3,20 @@
 import { motion } from "framer-motion";
 import { GlowingCard } from "@/components/ui/glowing-card";
 import { ContactForm } from "@/components/ContactForm";
+import PageHero from "@/components/PageHero";
 import { Mail, Phone, MapPin, MessageSquare, Clock } from "lucide-react";
 
 export default function ContactPage() {
   return (
-    <div className="pt-32 pb-24">
+    <div className="pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Contact" }]}
+        title="Let's build the"
+        script="future"
+        lede="Whether you're looking for AI automation, a futuristic web engine, or custom trading tech, our architects are ready to help."
+        kind="torus"
+      />
       <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-bold mb-8 text-slate-900 dark:text-white"
-          >
-            Let&apos;s Build the <span className="text-gradient">Future</span>
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-slate-700 dark:text-brand-muted text-xl"
-          >
-            Whether you&apos;re looking for AI automation, a futuristic web engine, or custom trading tech, our architects are ready to help.
-          </motion.p>
-        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <motion.div 

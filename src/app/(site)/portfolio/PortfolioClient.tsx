@@ -6,29 +6,19 @@ import { Button } from "@/components/ui/button";
 import { GlowingCard } from "@/components/ui/glowing-card";
 import Link from "next/link";
 import Image from "next/image";
+import PageHero from "@/components/PageHero";
 import { ArrowRight, Tag, Calendar } from "lucide-react";
 
 export default function PortfolioPage() {
   return (
-    <div className="pt-32 pb-24">
-      {/* Header */}
-      <section className="container mx-auto px-6 mb-32 text-center">
-        <motion.h1 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-6xl md:text-8xl font-bold mb-8 text-slate-900 dark:text-white"
-        >
-          Selected <span className="text-gradient">Innovations</span>
-        </motion.h1>
-        <motion.p 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto"
-        >
-          A master collection of our most ambitious engineering feats, from neural networks to high-frequency trading ecosystems.
-        </motion.p>
-      </section>
+    <div className="pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Portfolio" }]}
+        title="Selected"
+        script="innovations"
+        lede="A master collection of our most ambitious engineering feats, from neural networks to high-frequency trading ecosystems."
+        kind="stack"
+      />
 
       {/* Projects Grid */}
       <section className="container mx-auto px-6 mb-32">

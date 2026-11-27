@@ -6,6 +6,7 @@ import { Brain, Shield, Target, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
 import { journeyData } from "@/lib/journey";
+import PageHero from "@/components/PageHero";
 
 const values = [
   { icon: Brain, title: "Innovation", desc: "Pushing the boundaries of what's possible with AI and emerging tech." },
@@ -16,28 +17,14 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <div className="pt-32 pb-24">
-      {/* Hero Section */}
-      <section className="container mx-auto px-6 mb-32">
-        <div className="max-w-4xl">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-8xl font-bold mb-8"
-          >
-            Pioneering the <br />
-            <span className="text-gradient">Intelligent</span> Future
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-slate-700 dark:text-brand-muted leading-relaxed"
-          >
-            BITSOL Marketing is more than an agency. We are a collective of architects, engineers, and visionaries dedicated to building the digital ecosystems of tomorrow.
-          </motion.p>
-        </div>
-      </section>
+    <div className="pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "About" }]}
+        title="Pioneering the"
+        script="intelligent future"
+        lede="BITSOL Marketing is more than an agency. We are a collective of architects, engineers, and visionaries dedicated to building the digital ecosystems of tomorrow."
+        kind="orbs"
+      />
 
       {/* Mission Section */}
       <section className="bg-brand-slate/30 py-24 mb-32 relative overflow-hidden">

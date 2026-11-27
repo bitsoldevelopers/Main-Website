@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Eyebrow, Tag } from "@/components/home/editorial";
+import { Tag } from "@/components/home/editorial";
 import ParallaxImage from "@/components/home/ParallaxImage";
 import { projects } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
@@ -65,7 +65,6 @@ export default function PortfolioPreview() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-x-20">
           <div className="flex flex-col gap-16 lg:gap-24">
             <div className="max-w-[560px]">
-              <Eyebrow className="mb-7">Featured work</Eyebrow>
               <h2 className="display-lg">
                 Selected projects built with ambitious businesses and bold teams
               </h2>

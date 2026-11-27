@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Agency in Lahore",
@@ -121,33 +122,31 @@ export default function LahorePage() {
       <JsonLd data={localBusinessSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <div className="pt-32 pb-24">
-        <div className="container mx-auto px-6">
-
-          <section className="text-center mb-20">
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-cyan mb-4">
-              Lahore, Pakistan
-            </p>
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 text-slate-900 dark:text-white">
-              Digital Marketing Agency{" "}
-              <span className="text-gradient">Lahore</span>
-            </h1>
-            <p className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto mb-12">
+      <div className="pb-24">
+        <PageHero
+          crumbs={[{ name: "Home", href: "/" }, { name: "Lahore" }]}
+          title="Digital marketing agency"
+          script="Lahore"
+          lede={
+            <>
               BITSOL Marketing is Lahore&apos;s AI-powered digital marketing agency. We grow Lahore businesses with intelligent SEO, high-ROAS paid ads, WhatsApp automation, and conversion-first web development — all measured, all accountable.
-            </p>
-            <div className="flex flex-col md:flex-row gap-4 justify-center">
-              <Link href="/contact">
-                <Button variant="brand" size="lg" className="rounded-full px-10">
-                  Get a Free Lahore Audit <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </Link>
-              <Link href="/services">
-                <Button variant="outline" size="lg" className="px-10">
-                  View All Services
-                </Button>
-              </Link>
-            </div>
-          </section>
+            </>
+          }
+          kind="pinwheel"
+        >
+          <Link href="/contact">
+            <Button size="lg">
+              Get a free Lahore audit <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </Link>
+          <Link href="/services">
+            <Button variant="outline" size="lg">
+              View all services
+            </Button>
+          </Link>
+        </PageHero>
+
+        <div className="container mx-auto px-6">
 
           <section className="mb-20">
             <h2 className="text-3xl md:text-4xl font-bold mb-10 text-slate-900 dark:text-white text-center">

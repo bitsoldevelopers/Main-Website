@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Bot, Cpu, MessageSquare, Zap, Mic, BarChart } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import PageHero from "@/components/PageHero";
 
 const aiSolutions = [
   {
@@ -45,25 +46,15 @@ const aiSolutions = [
 
 export default function AISolutionsClient() {
   return (
-    <div className="pt-32 pb-24">
+    <div className="pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "AI solutions" }]}
+        title="Futuristic"
+        script="AI solutions"
+        lede="We deploy the world's most advanced artificial intelligence to automate, optimize, and scale your business operations beyond human limits."
+        kind="knot"
+      />
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-20">
-          <motion.h1
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-5xl md:text-7xl font-bold mb-8"
-          >
-            Futuristic <span className="text-gradient">AI Solutions</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-brand-muted leading-relaxed"
-          >
-            We deploy the world&apos;s most advanced artificial intelligence to automate, optimize, and scale your business operations beyond human limits.
-          </motion.p>
-        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {aiSolutions.map((solution, i) => (

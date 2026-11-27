@@ -1,0 +1,207 @@
+/* ─── Page poster (inner pages) ──────────────────────────────────────────────
+   The homepage hero's frame at page scale: midnight ground, an azure light,
+   the title as capitals with a script line under them, and one azure object
+   (components/home/Sculpture) where the hero has its portrait. The light
+   sits behind the object.
+
+   Same three planes as the hero, so the object can overlap the capitals
+   without covering anything that has to be read:
+     10  the capitals
+     20  the object
+     30  breadcrumb, script line, copy, actions
+   `.page-poster-copy` and the h1 create no stacking context of their own;
+   keep transforms, opacity and filters off them and animate the leaves.
+
+   Phones: the copy, then the object cut off by the frame's bottom-right
+   corner. From 1024px: copy on the left, object on the right, centred. */
+
+.page-poster {
+  --glow-x: 82%;
+  --glow-y: 96%;
+  --core-size: 62% 24%;
+  --glow-size: 130% 56%;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #ffffff;
+  background-color: var(--color-midnight);
+  background-image:
+    radial-gradient(ellipse var(--core-size) at var(--glow-x) var(--glow-y), rgba(112, 160, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(
+      ellipse var(--glow-size) at var(--glow-x) var(--glow-y),
+      var(--color-azure) 0%,
+      rgba(0, 70, 222, 0.8) 26%,
+      rgba(0, 70, 222, 0.32) 56%,
+      transparent 82%
+    );
+}
+
+.page-poster-stage {
+  /* Type scales with the stage, not the viewport, so the frame holds its
+     proportions when it is capped on wide screens. */
+  container-type: inline-size;
+  --big: clamp(4.25rem, 24cqw, 7.5rem);
+
+  position: relative;
+  margin-inline: auto;
+  max-width: 1520px;
+  /* The foot is left empty for the object. */
+  padding: calc(var(--nav-height) + 1.5rem) 20px 13rem;
+}
+.page-poster[data-size="lg"] .page-poster-stage {
+  --big: clamp(3.75rem, 19.5cqw, 6.5rem);
+}
+.page-poster[data-size="md"] .page-poster-stage {
+  --big: clamp(3.25rem, 16cqw, 5.5rem);
+}
+
+/* ─── Breadcrumb ─────────────────────────────────────────────────────────── */
+.page-poster-crumbs {
+  position: relative;
+  z-index: 30;
+}
+.page-poster-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.page-poster-crumbs li + li::before {
+  content: "/";
+  margin-right: 0.625rem;
+  color: rgba(255, 255, 255, 0.35);
+}
+.page-poster-crumbs a {
+  transition: color 0.2s ease;
+}
+.page-poster-crumbs a:hover {
+  color: #ffffff;
+}
+.page-poster-crumbs [aria-current="page"] {
+  color: var(--color-coral);
+}
+
+/* ─── The title pair ─────────────────────────────────────────────────────── */
+/* The face, case and weight come from the site's heading rule (globals.css,
+   "Poster display type"); only size and placement are set here. The longer
+   selectors outrank that rule's own sizes for emphasis inside a heading. */
+.page-poster .page-poster-title {
+  margin: 1.125rem 0 0;
+}
+.page-poster .page-poster-title .page-poster-big {
+  position: relative;
+  z-index: 10;
+  display: block;
+  font-size: var(--big);
+  line-height: 0.86;
+  text-wrap: balance;
+}
+.page-poster .page-poster-title .page-poster-script {
+  position: relative;
+  z-index: 30;
+  display: block;
+  margin-top: -0.08em;
+  font-size: calc(var(--big) * 0.54);
+  line-height: 0.98;
+}
+
+/* ─── Copy and actions ───────────────────────────────────────────────────── */
+.page-poster-lede {
+  position: relative;
+  z-index: 30;
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.84);
+}
+.page-poster-actions {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* ─── The object ─────────────────────────────────────────────────────────── */
+/* Sculpture draws at a fixed 520px; it is scaled from the corner it hangs
+   off, so the offsets below are where that corner sits. */
+.page-poster-object {
+  position: absolute;
+  right: -3.25rem;
+  bottom: -4.75rem;
+  z-index: 20;
+  width: 520px;
+  height: 520px;
+  transform-origin: 100% 100%;
+  scale: 0.56;
+  pointer-events: none;
+}
+
+@media (min-width: 40rem) {
+  .page-poster-stage {
+    padding-inline: 2.5rem;
+    padding-bottom: 12rem;
+  }
+  .page-poster-object {
+    right: -1.5rem;
+    bottom: -5.5rem;
+    scale: 0.66;
+  }
+  .page-poster-lede {
+    max-width: 30rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .page-poster {
+    --glow-x: 77%;
+    --glow-y: 54%;
+    --core-size: 30% 42%;
+    --glow-size: 64% 96%;
+  }
+  .page-poster-stage {
+    --big: clamp(8rem, 15.5cqw, 13.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(34rem, 74svh, 45rem);
+    padding: calc(var(--nav-height) + 2rem) 4rem 3.5rem;
+  }
+  .page-poster[data-size="lg"] .page-poster-stage {
+    --big: clamp(6.5rem, 12cqw, 10.5rem);
+  }
+  .page-poster[data-size="md"] .page-poster-stage {
+    --big: clamp(5.25rem, 9.25cqw, 8rem);
+  }
+  .page-poster-copy {
+    max-width: 62%;
+  }
+  .page-poster-lede {
+    max-width: 33rem;
+    font-size: 1.0625rem;
+  }
+  .page-poster-object {
+    top: 50%;
+    right: 2.5%;
+    bottom: auto;
+    transform-origin: 100% 50%;
+    translate: 0 -45%;
+    scale: 0.8;
+  }
+}
+
+@media (min-width: 80rem) {
+  .page-poster-object {
+    right: 5%;
+    scale: 0.96;
+  }
+}

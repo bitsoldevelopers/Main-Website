@@ -110,12 +110,15 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop center nav */}
+          {/* Desktop center nav. From 1280px: the eight links, the search, the
+              language list and the call button need about 1270px in a row.
+              Below that the menu button takes over, so nothing runs off the
+              right edge. */}
           <div
             ref={navRowRef}
             onMouseEnter={clearCloseTimer}
             onMouseLeave={scheduleClose}
-            className="hidden items-center lg:flex"
+            className="hidden items-center xl:flex"
           >
             {primaryNav.map((item) =>
               item.columns ? (
@@ -189,7 +192,7 @@ export default function Navbar() {
             >
               <Search className="h-[18px] w-[18px]" strokeWidth={1.75} />
             </button>
-            <div className="hidden lg:block">
+            <div className="hidden xl:block">
               <LanguageSwitcher />
             </div>
             <Link href="/contact" className="ml-1 hidden md:block">
@@ -204,7 +207,7 @@ export default function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen ? "true" : "false"}
               onClick={() => setMobileOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-foreground lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-foreground xl:hidden"
             >
               <Menu className="h-6 w-6" />
             </button>

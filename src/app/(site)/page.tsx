@@ -8,7 +8,6 @@ import PricingPreview from "@/components/home/PricingPreview";
 import Testimonials from "@/components/home/Testimonials";
 import StatsRow from "@/components/home/StatsRow";
 import BlogPreview from "@/components/home/BlogPreview";
-import { Eyebrow } from "@/components/home/editorial";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
@@ -149,7 +148,6 @@ export default async function Home() {
       <section className="py-24 md:py-32">
         <div className="wrap">
           <div className="max-w-[640px]">
-            <Eyebrow className="mb-7">Why BITSOL</Eyebrow>
             <h2 className="display-lg">
               Pakistan&apos;s result-driven digital marketing agency
             </h2>
@@ -201,7 +199,6 @@ export default async function Home() {
       <section className="pb-8 pt-8 md:pb-16 md:pt-8">
         <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-24">
           <div>
-            <Eyebrow className="mb-7">FAQ</Eyebrow>
             <h2 className="display-lg">Questions? We are here to help</h2>
           </div>
           <div className="divide-y divide-border border-y border-border">

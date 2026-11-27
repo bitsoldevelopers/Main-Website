@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Agency in Karachi",
@@ -120,34 +121,31 @@ export default function KarachiPage() {
       <JsonLd data={localBusinessSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <div className="pt-32 pb-24">
-        <div className="container mx-auto px-6">
-
-          {/* Hero */}
-          <section className="text-center mb-20">
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-cyan mb-4">
-              Karachi, Pakistan
-            </p>
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 text-slate-900 dark:text-white">
-              Digital Marketing Agency{" "}
-              <span className="text-gradient">Karachi</span>
-            </h1>
-            <p className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto mb-12">
+      <div className="pb-24">
+        <PageHero
+          crumbs={[{ name: "Home", href: "/" }, { name: "Karachi" }]}
+          title="Digital marketing agency"
+          script="Karachi"
+          lede={
+            <>
               BITSOL Marketing is Karachi&apos;s premier AI digital marketing agency. We help Karachi businesses grow online with AI-powered SEO, Meta Ads, Google Ads, automation, and web development — all backed by data and built for results.
-            </p>
-            <div className="flex flex-col md:flex-row gap-4 justify-center">
-              <Link href="/contact">
-                <Button variant="brand" size="lg" className="rounded-full px-10">
-                  Get a Free Karachi Audit <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </Link>
-              <Link href="/services">
-                <Button variant="outline" size="lg" className="px-10">
-                  View All Services
-                </Button>
-              </Link>
-            </div>
-          </section>
+            </>
+          }
+          kind="pinwheel"
+        >
+          <Link href="/contact">
+            <Button size="lg">
+              Get a free Karachi audit <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </Link>
+          <Link href="/services">
+            <Button variant="outline" size="lg">
+              View all services
+            </Button>
+          </Link>
+        </PageHero>
+
+        <div className="container mx-auto px-6">
 
           {/* Services */}
           <section className="mb-20">

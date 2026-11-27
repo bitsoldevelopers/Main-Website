@@ -2,11 +2,12 @@ import { notFound } from "next/navigation";
 import { services } from "@/lib/services";
 import { GlowingCard } from "@/components/ui/glowing-card";
 import { ContactForm } from "@/components/ContactForm";
-import Link from "next/link";
 import { CheckCircle2, ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import PageHero from "@/components/PageHero";
+import { SCULPTURES } from "@/components/home/Sculpture";
 
 export async function generateStaticParams() {
   return services.map((service) => ({
@@ -55,7 +56,10 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const Icon = service.icon;
+  // The poster sets the first word in capitals and the rest as the script
+  // line; the object is the one this service has on the homepage.
+  const [heroTitle, ...heroRest] = service.title.split(" ");
+  const heroKind = SCULPTURES[services.indexOf(service) % SCULPTURES.length];
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -100,36 +104,20 @@ export default async function ServiceDetailPage({
       <JsonLd data={serviceSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <div className="pt-32 pb-24">
+      <div className="pb-24">
+        <PageHero
+          crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: service.title }]}
+          title={heroTitle}
+          script={heroRest.join(" ").toLowerCase() || undefined}
+          lede={service.desc}
+          kind={heroKind}
+        />
+
         <div className="container mx-auto px-6">
 
-          {/* Breadcrumb nav */}
-          <nav aria-label="Breadcrumb" className="mb-12">
-            <ol className="flex items-center gap-2 text-sm text-slate-500 dark:text-brand-muted flex-wrap">
-              <li>
-                <Link href="/" className="hover:text-brand-cyan transition-colors">Home</Link>
-              </li>
-              <li className="select-none">/</li>
-              <li>
-                <Link href="/services" className="hover:text-brand-cyan transition-colors">Services</Link>
-              </li>
-              <li className="select-none">/</li>
-              <li className="text-slate-900 dark:text-white font-medium" aria-current="page">{service.title}</li>
-            </ol>
-          </nav>
-
-          {/* Hero */}
+          {/* Overview */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start mb-24">
             <div>
-              <div
-                className="w-20 h-20 rounded-3xl flex items-center justify-center mb-10"
-                style={{ backgroundColor: service.iconBg }}
-              >
-                <Icon className="w-10 h-10" style={{ color: service.iconColor }} />
-              </div>
-              <h1 className="text-5xl md:text-7xl font-bold mb-8 text-slate-900 dark:text-white">
-                {service.title}<span className="text-brand-cyan">.</span>
-              </h1>
               <p className="text-xl text-slate-700 dark:text-brand-muted leading-relaxed mb-12">
                 {service.fullDesc}
               </p>

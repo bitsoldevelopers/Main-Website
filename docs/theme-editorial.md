@@ -36,6 +36,21 @@ Verified on 2026-11-27 with Puppeteer on all 22 public pages at 1440×900 and 39
 
 Not done: the share image (`app/opengraph-image.tsx`) still shows the older dark hero; there is no themed 404 page (Next's default renders on the light root).
 
+### Page poster on the inner pages (2026-11-28)
+
+After the roll-out the inner pages were still the old centred headers in new colours. They now open with `PageHero` (`src/components/PageHero.tsx`, styles in `page-hero.css`): the homepage hero's frame at page scale.
+
+- **What it draws.** A lit midnight frame, a breadcrumb (the frame's only label), the h1 as a pair (`title` in the capitals, `script` as the italic line under them), an optional lede and actions, and one azure object from `components/home/Sculpture` where the hero has its portrait.
+- **Sizes.** The capitals step down by title length (`data-size` xl / lg / md, up to 10 / 16 / more characters) and scale with the frame (`cqw`), not the viewport.
+- **Layers.** Capitals 10, object 20, everything that has to be read 30; the object may overlap the capitals, never the copy. On phones the object hangs off the bottom-right corner; from 1024px it sits right of the copy.
+- **Who uses it.** About, Services, AI solutions, Portfolio, Pricing, Blog index, Contact, Careers, Courses, Trading, the three city pages (with their two buttons) and each service page (first word in capitals, the rest as the script line, the same object the service has on the homepage dial, `service.desc` as the lede). Portfolio case pages, articles, legal pages and `/chat` keep their own headers.
+- **Removed with the old headers:** the small labels above them ("AI Digital Marketing Agency — Pakistan", "Transparent Pricing — No Hidden Fees", "We Are Hiring", "Financial Technology", the city labels), the icon tile on service pages, and on Trading the animated bar chart marked "illustrative data" and a "View Trading Performance" button that had no action.
+- **`.poster-grain`** moved from `poster-hero.css` to the components layer in `globals.css`, since both frames use it.
+- **Homepage labels.** The small labels that only repeated their heading are gone (Our partners, Featured work, How we work, Pricing, Insights, Why BITSOL, FAQ). "Client voices" and the footer's "Goal → Growth" stay.
+- **Navbar breakpoint.** The full menu row needs about 1270px, but it used to appear from 1024px, so between those widths it ran off the right edge and hid "Book a call". It now appears from 1280px (`xl`); below that the menu button and sheet are used. This fault was older than the poster theme.
+
+Verified on 2026-11-28: 18 pages at 1440×900, 1024×768 and 390×844 (status 200, one h1, no horizontal overflow, no low-contrast text apart from the reel band); the navbar measured at 768, 1024, 1180, 1279, 1280, 1366 and 1440; `eslint` and `tsc --noEmit` clean.
+
 # Editorial Theme (2026-10-25 to 2026-11-26)
 
 On 2026-10-25 the owner asked for the whole site to take the look of https://orionix.framer.website/, and later the same day pasted that page's source and asked for the landing page to be reverse-engineered and rebuilt the same way for BITSOL. This document records what that look is, how it is wired into the codebase, what changed, and how it was verified. It supersedes the seven-scene homepage described in `homepage-handover.md`.

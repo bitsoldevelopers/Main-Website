@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Eyebrow, Tag } from "@/components/home/editorial";
+import { Tag } from "@/components/home/editorial";
 
 type Post = {
   id: string;
@@ -70,7 +70,6 @@ export default function BlogPreview({ posts: initialPosts }: { posts: Post[] }) 
       <div className="wrap">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[560px]">
-            <Eyebrow className="mb-7">Insights</Eyebrow>
             <h2 className="display-lg">Ideas, insights &amp; perspectives</h2>
           </div>
           <Link href="/blog" className="shrink-0 md:pb-2">

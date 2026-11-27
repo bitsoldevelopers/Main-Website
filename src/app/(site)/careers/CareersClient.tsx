@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { GlowingCard } from "@/components/ui/glowing-card";
+import PageHero from "@/components/PageHero";
 import { 
   Briefcase, 
   MapPin, 
@@ -15,7 +16,6 @@ import {
   ShieldCheck, 
   Users, 
   ArrowRight,
-  Sparkles,
   Link as LinkIcon
 } from "lucide-react";
 
@@ -124,30 +124,15 @@ export default function CareersClient() {
   };
 
   return (
-    <div className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-transparent">
-      {/* Decorative Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] bg-brand-cyan/5 blur-[120px] rounded-full pointer-events-none z-0" />
-      
+    <div className="relative overflow-hidden pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Careers" }]}
+        title="Join the architects of"
+        script="digital innovation"
+        lede="Help us architect high-performance digital ecosystems, custom AI infrastructures, and result-driven marketing frameworks. Build the future with us."
+        kind="cone"
+      />
       <div className="container mx-auto px-6 relative z-10">
-        
-        {/* Hero Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center max-w-3xl mx-auto mb-20"
-        >
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-cyan bg-brand-cyan/10 px-4 py-2 rounded-full border border-brand-cyan/25 mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            We Are Hiring
-          </span>
-          <h1 className="text-5xl md:text-7xl mb-8 text-foreground">
-            Join the Architects of <span className="text-gradient">Digital Innovation</span>
-          </h1>
-          <p className="text-slate-600 dark:text-brand-muted text-lg leading-relaxed max-w-2xl mx-auto">
-            Help us architect high-performance digital ecosystems, custom AI infrastructures, and result-driven marketing frameworks. Build the future with us.
-          </p>
-        </motion.div>
 
         {/* Culture / Perks Section */}
         <motion.section 

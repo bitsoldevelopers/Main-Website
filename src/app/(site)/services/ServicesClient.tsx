@@ -8,35 +8,18 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { DIcons } from "@/components/ui/dicons";
 import PricingCards from "@/components/PricingCards";
+import PageHero from "@/components/PageHero";
 
 export default function ServicesPage() {
   return (
-    <div className="pt-32 pb-24">
-      {/* Header */}
-      <section className="container mx-auto px-6 mb-32 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-xs font-bold uppercase tracking-widest text-brand-cyan mb-4"
-        >
-          AI Digital Marketing Agency — Pakistan
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-6xl md:text-8xl font-bold mb-8 text-slate-900 dark:text-white"
-        >
-          AI Marketing <span className="text-gradient">Services</span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto"
-        >
-          Full-service AI digital marketing for businesses in Pakistan and globally — SEO, paid ads, automation, web development, mobile apps, and trading technology.
-        </motion.p>
-      </section>
+    <div className="pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
+        title="AI marketing"
+        script="services"
+        lede="Full-service AI digital marketing for businesses in Pakistan and globally: SEO, paid ads, automation, web development, mobile apps, and trading technology."
+        kind="pinwheel"
+      />
 
       {/* Services Grid */}
       <section className="container mx-auto px-6 mb-32">

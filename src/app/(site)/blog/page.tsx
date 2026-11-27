@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import PageHero from "@/components/PageHero";
 
 export const revalidate = 60;
 
@@ -137,17 +138,14 @@ export default async function BlogPage({
   const pageHref = (n: number) => (n <= 1 ? "/blog" : `/blog?page=${n}`);
 
   return (
-    <div className="pt-32 pb-24">
-      {/* Header */}
-      <section className="container mx-auto px-6 mb-20 text-center">
-        <h1 className="text-6xl md:text-8xl font-bold mb-8 text-slate-900 dark:text-white">
-          AI Marketing <span className="text-gradient">Insights</span>
-        </h1>
-        <p className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto">
-          Expert guides on AI-powered SEO, digital marketing strategy, automation, and
-          business growth — straight from the BITSOL MARKETING team.
-        </p>
-      </section>
+    <div className="pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Blog" }]}
+        title="AI marketing"
+        script="insights"
+        lede="Expert guides on AI-powered SEO, digital marketing strategy, automation, and business growth, straight from the BITSOL MARKETING team."
+        kind="fan"
+      />
 
 
       {/* Posts Grid */}

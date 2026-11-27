@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { GlowingCard } from "@/components/ui/glowing-card";
 import { DIcons } from "@/components/ui/dicons";
 import PricingCards from "@/components/PricingCards";
+import PageHero from "@/components/PageHero";
 
 const addOns = [
   { name: "Extra blog posts", price: "$150/post" },
@@ -41,32 +42,14 @@ const faqs = [
 
 export default function PricingClient() {
   return (
-    <div className="pt-32 pb-24">
-      {/* Header */}
-      <section className="container mx-auto px-6 mb-24 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-xs font-bold uppercase tracking-widest text-brand-cyan mb-4"
-        >
-          Transparent Pricing — No Hidden Fees
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-6xl md:text-8xl font-bold mb-8 text-slate-900 dark:text-white"
-        >
-          Simple, Honest <span className="text-gradient">Pricing</span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-xl text-slate-700 dark:text-brand-muted max-w-3xl mx-auto"
-        >
-          Choose the package that fits your growth stage. All plans include onboarding, monthly reporting, and access to our AI toolkit.
-        </motion.p>
-      </section>
+    <div className="pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Pricing" }]}
+        title="Simple, honest"
+        script="pricing"
+        lede="Choose the package that fits your growth stage. All plans include onboarding, monthly reporting, and access to our AI toolkit."
+        kind="pills"
+      />
 
       {/* Pricing Cards */}
       <section className="container mx-auto px-6 mb-24">

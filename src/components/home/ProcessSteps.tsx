@@ -1,4 +1,3 @@
-import { Eyebrow } from "@/components/home/editorial";
 
 // The same three moves every service page documents: audit, plan, run.
 const steps = [
@@ -60,7 +59,6 @@ export default function ProcessSteps() {
     <section className="py-24 md:py-32">
       <div className="wrap">
         <div className="max-w-[560px]">
-          <Eyebrow className="mb-7">How we work</Eyebrow>
           <h2 className="display-lg">
             From first call to launch in three steps
           </h2>

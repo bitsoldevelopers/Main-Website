@@ -5,6 +5,7 @@ import { BookOpen, Users, Star, Clock, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
+import PageHero from "@/components/PageHero";
 
 const courses = [
   {
@@ -41,24 +42,14 @@ const courses = [
 
 export default function CoursesClient() {
   return (
-    <div className="pt-32 pb-24">
-      <div className="container mx-auto px-6 text-center mb-20">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-5xl md:text-7xl font-bold mb-6 text-slate-900 dark:text-white"
-        >
-          BITSOL <span className="text-gradient">Academy</span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-xl text-slate-600 dark:text-brand-muted max-w-2xl mx-auto"
-        >
-          Master the skills of the future. Our courses are designed by industry experts to give you a competitive edge in the AI-driven world.
-        </motion.p>
-      </div>
+    <div className="pb-24">
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Academy" }]}
+        title="BITSOL"
+        script="academy"
+        lede="Master the skills of the future. Our courses are designed by industry experts to give you a competitive edge in the AI-driven world."
+        kind="orbs"
+      />
 
       <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
         {courses.map((course, i) => (
